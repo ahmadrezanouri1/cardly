@@ -1,176 +1,528 @@
+
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import { Smartphone, ShieldCheck, ArrowRight, Loader2, Edit2 } from "lucide-react";
+import { FormEvent, useState } from "react";
 
 export default function LoginPage() {
-  const router = useRouter();
-  const [step, setStep] = useState<1 | 2>(1);
-  const [phone, setPhone] = useState("");
-  const [otp, setOtp] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
+  const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  // مرحله ۱: ارسال شماره موبایل
-  const handleSendCode = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (phone.length < 10) return; // اعتبارسنجی ساده
-    
-    setIsLoading(true);
-    // شبیه‌سازی ارسال درخواست به بک‌اند
-    setTimeout(() => {
-      setIsLoading(false);
-      setStep(2);
-    }, 1200);
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
+
+  // =====================================================
+  // SEND MAGIC LINK
+  // =====================================================
+
+  const handleSubmit = async (
+    event: FormEvent<HTMLFormElement>
+  ) => {
+    event.preventDefault();
+
+    setError("");
+    setMessage("");
+
+    const cleanEmail =
+      email.trim().toLowerCase();
+
+    if (!cleanEmail) {
+      setError(
+        "لطفاً ایمیل خود را وارد کنید."
+      );
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const response = await fetch(
+        "/api/auth?action=send-otp",
+        {
+          method: "POST",
+
+          headers: {
+            "Content-Type":
+              "application/json",
+          },
+
+          body: JSON.stringify({
+            email: cleanEmail,
+          }),
+        }
+      );
+
+      const result =
+        await response.json();
+
+      if (!response.ok) {
+        setError(
+          result.error ||
+            "ارسال لینک ورود ناموفق بود."
+        );
+
+        return;
+      }
+
+      setMessage(
+        "لینک ورود ارسال شد. ایمیل خود را بررسی کنید و روی لینک ورود کلیک کنید."
+      );
+    } catch (error) {
+      console.error(
+        "Login error:",
+        error
+      );
+
+      setError(
+        "خطایی رخ داد. لطفاً دوباره تلاش کنید."
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
-  // مرحله ۲: تایید کد OTP
-  const handleVerifyOtp = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (otp.length < 4) return;
-    
-    setIsLoading(true);
-    // شبیه‌سازی تایید کد و ورود
-    setTimeout(() => {
-      setIsLoading(false);
-      router.push("/dashboard"); // انتقال به پنل بعد از لاگین موفق
-    }, 1500);
-  };
+  // =====================================================
+  // UI
+  // =====================================================
 
   return (
-    <div className="min-h-screen bg-[#030712] flex items-center justify-center p-4 font-sans dir-rtl" dir="rtl">
-      {/* Background Glows */}
-      <div className="pointer-events-none fixed inset-0 overflow-hidden flex items-center justify-center">
-        <div className="absolute h-[400px] w-[400px] rounded-full bg-cyan-500/10 blur-[120px]" />
-      </div>
+    <main
+      dir="rtl"
+      className="
+        min-h-screen
+        bg-[#f7faf8]
+        flex
+        items-center
+        justify-center
+        px-5
+        py-10
+      "
+    >
 
-      <div className="w-full max-w-md relative z-10">
-        {/* Logo / Header */}
-        <div className="text-center mb-8 space-y-2">
-          <Link href="/" className="inline-flex items-center gap-2">
-            <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-cyan-400 to-blue-600 flex items-center justify-center font-black text-black text-xl shadow-lg shadow-cyan-500/20">
-              C
+      <div className="w-full max-w-md">
+
+        {/* =================================================
+            LOGO / HEADER
+        ================================================= */}
+
+        <div className="mb-8 text-center">
+
+          <div
+            className="
+              mx-auto
+              flex
+              h-16
+              w-16
+              items-center
+              justify-center
+              rounded-[1.4rem]
+              bg-green-600
+              text-2xl
+              font-black
+              text-white
+              shadow-xl
+              shadow-green-100
+            "
+          >
+            C
+          </div>
+
+          <h1
+            className="
+              mt-6
+              text-3xl
+              font-black
+              tracking-tight
+              text-gray-900
+            "
+          >
+            ورود به{" "}
+            <span className="text-green-600">
+              Cardly
+            </span>
+          </h1>
+
+          <p
+            className="
+              mx-auto
+              mt-3
+              max-w-sm
+              text-sm
+              leading-7
+              text-gray-500
+            "
+          >
+            برای ورود یا ساخت حساب،
+            ایمیل خود را وارد کنید.
+          </p>
+
+        </div>
+
+
+        {/* =================================================
+            LOGIN CARD
+        ================================================= */}
+
+        <div
+          className="
+            rounded-[2rem]
+            border
+            border-gray-100
+            bg-white
+            p-7
+            shadow-[0_20px_60px_rgba(0,0,0,0.06)]
+            sm:p-8
+          "
+        >
+
+          {/* Icon */}
+
+          <div
+            className="
+              mb-6
+              flex
+              items-center
+              gap-4
+              rounded-2xl
+              bg-green-50
+              p-4
+            "
+          >
+
+            <div
+              className="
+                flex
+                h-11
+                w-11
+                shrink-0
+                items-center
+                justify-center
+                rounded-xl
+                bg-green-100
+                text-lg
+              "
+            >
+              ✉
             </div>
-            <span className="font-black text-2xl tracking-wider text-white">CARDLY</span>
-          </Link>
-          <p className="text-slate-400 text-xs">پلتفرم هوشمند صدور کارت دیجیتال</p>
-        </div>
 
-        {/* Auth Card */}
-        <div className="rounded-3xl border border-white/10 bg-slate-950/80 backdrop-blur-xl p-6 sm:p-8 shadow-2xl overflow-hidden relative">
-          
-          <AnimatePresence mode="wait">
-            {step === 1 ? (
-              <motion.div
-                key="step1"
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 20 }}
-                transition={{ duration: 0.3 }}
+            <div>
+
+              <p
+                className="
+                  text-sm
+                  font-bold
+                  text-green-800
+                "
               >
-                <div className="text-center space-y-2 mb-8">
-                  <h1 className="text-xl font-bold text-white">ورود یا ثبت‌نام</h1>
-                  <p className="text-xs text-slate-400">برای ادامه، شماره موبایل خود را وارد کنید</p>
+                ورود سریع و امن
+              </p>
+
+              <p
+                className="
+                  mt-1
+                  text-xs
+                  leading-5
+                  text-green-700/70
+                "
+              >
+                بدون نیاز به رمز عبور
+              </p>
+
+            </div>
+
+          </div>
+
+
+          {/* =================================================
+              FORM
+          ================================================= */}
+
+          <form
+            onSubmit={handleSubmit}
+          >
+
+            <div className="mb-5">
+
+              <label
+                htmlFor="email"
+                className="
+                  mb-2
+                  block
+                  text-sm
+                  font-bold
+                  text-gray-700
+                "
+              >
+                آدرس ایمیل
+              </label>
+
+              <input
+                id="email"
+                name="email"
+                type="email"
+                value={email}
+                onChange={(event) => {
+                  setEmail(
+                    event.target.value
+                  );
+
+                  if (error) {
+                    setError("");
+                  }
+
+                  if (message) {
+                    setMessage("");
+                  }
+                }}
+                placeholder="example@gmail.com"
+                dir="ltr"
+                autoComplete="email"
+                autoFocus
+                required
+                disabled={loading}
+                className="
+                  w-full
+                  rounded-2xl
+                  border
+                  border-gray-200
+                  bg-gray-50
+                  px-4
+                  py-4
+                  text-left
+                  text-sm
+                  text-gray-900
+                  outline-none
+                  transition
+
+                  placeholder:text-gray-400
+
+                  hover:border-gray-300
+
+                  focus:border-green-500
+                  focus:bg-white
+                  focus:ring-4
+                  focus:ring-green-100
+
+                  disabled:cursor-not-allowed
+                  disabled:opacity-60
+                "
+              />
+
+            </div>
+
+
+            {/* =================================================
+                SUBMIT
+            ================================================= */}
+
+            <button
+              type="submit"
+              disabled={
+                loading ||
+                !email.trim()
+              }
+              className="
+                flex
+                w-full
+                items-center
+                justify-center
+                gap-2
+                rounded-2xl
+                bg-green-600
+                py-4
+                text-sm
+                font-black
+                text-white
+                shadow-lg
+                shadow-green-100
+                transition-all
+
+                hover:bg-green-700
+                hover:shadow-xl
+                hover:shadow-green-100
+
+                active:scale-[0.99]
+
+                disabled:cursor-not-allowed
+                disabled:opacity-50
+                disabled:shadow-none
+              "
+            >
+
+              {loading ? (
+                <>
+                  <span
+                    className="
+                      h-4
+                      w-4
+                      animate-spin
+                      rounded-full
+                      border-2
+                      border-white/30
+                      border-t-white
+                    "
+                  />
+
+                  در حال ارسال...
+                </>
+              ) : (
+                <>
+                  ارسال لینک ورود
+                  <span className="text-lg">
+                    ←
+                  </span>
+                </>
+              )}
+
+            </button>
+
+          </form>
+
+
+          {/* =================================================
+              SUCCESS
+          ================================================= */}
+
+          {message && (
+            <div
+              className="
+                mt-5
+                rounded-2xl
+                border
+                border-green-100
+                bg-green-50
+                p-5
+              "
+            >
+
+              <div
+                className="
+                  flex
+                  items-start
+                  gap-3
+                "
+              >
+
+                <div
+                  className="
+                    flex
+                    h-9
+                    w-9
+                    shrink-0
+                    items-center
+                    justify-center
+                    rounded-full
+                    bg-green-100
+                    text-green-600
+                  "
+                >
+                  ✓
                 </div>
 
-                <form onSubmit={handleSendCode} className="space-y-5">
-                  <div className="space-y-2 relative">
-                    <label className="text-[10px] font-bold text-slate-400">شماره موبایل</label>
-                    <div className="relative">
-                      <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-slate-500">
-                        <Smartphone size={18} />
-                      </div>
-                      <input
-                        type="tel"
-                        dir="ltr"
-                        placeholder="09123456789"
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        className="w-full rounded-xl border border-white/10 bg-white/5 py-3 pr-10 pl-4 text-white placeholder-slate-600 outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition text-left tracking-widest"
-                        required
-                        autoFocus
-                      />
-                    </div>
-                  </div>
+                <div>
 
-                  <button
-                    type="submit"
-                    disabled={isLoading || phone.length < 10}
-                    className="w-full flex items-center justify-center gap-2 rounded-xl bg-cyan-500 py-3.5 font-bold text-black hover:bg-cyan-400 transition disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-cyan-500/20 text-sm"
+                  <p
+                    className="
+                      text-sm
+                      font-bold
+                      text-green-800
+                    "
                   >
-                    {isLoading ? <Loader2 size={18} className="animate-spin" /> : "دریافت کد تایید"}
-                  </button>
-                </form>
-              </motion.div>
-            ) : (
-              <motion.div
-                key="step2"
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 20 }}
-                transition={{ duration: 0.3 }}
-              >
-                <div className="text-center space-y-2 mb-8">
-                  <div className="mx-auto w-12 h-12 bg-cyan-500/10 border border-cyan-500/20 rounded-full flex items-center justify-center text-cyan-400 mb-4">
-                    <ShieldCheck size={24} />
-                  </div>
-                  <h1 className="text-xl font-bold text-white">کد تایید را وارد کنید</h1>
-                  <p className="text-xs text-slate-400 flex items-center justify-center gap-2">
-                    کد به <span className="text-cyan-400 font-mono tracking-wider">{phone}</span> ارسال شد
-                    <button 
-                      onClick={() => setStep(1)} 
-                      className="text-slate-500 hover:text-white transition p-1"
-                      title="ویرایش شماره"
-                    >
-                      <Edit2 size={12} />
-                    </button>
+                    لینک ورود ارسال شد
                   </p>
-                </div>
 
-                <form onSubmit={handleVerifyOtp} className="space-y-5">
-                  <div className="space-y-2">
-                    <label className="text-[10px] font-bold text-slate-400">کد ۵ رقمی</label>
-                    <input
-                      type="text"
-                      dir="ltr"
-                      maxLength={5}
-                      placeholder="•••••"
-                      value={otp}
-                      onChange={(e) => setOtp(e.target.value.replace(/[^0-9]/g, ''))}
-                      className="w-full rounded-xl border border-white/10 bg-white/5 py-3 text-center text-2xl font-mono text-white placeholder-slate-600 outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition tracking-[1em]"
-                      required
-                      autoFocus
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={isLoading || otp.length < 5}
-                    className="w-full flex items-center justify-center gap-2 rounded-xl bg-cyan-500 py-3.5 font-bold text-black hover:bg-cyan-400 transition disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-cyan-500/20 text-sm"
+                  <p
+                    className="
+                      mt-1
+                      text-xs
+                      leading-6
+                      text-green-700/80
+                    "
                   >
-                    {isLoading ? <Loader2 size={18} className="animate-spin" /> : "ورود به حساب کاربری"}
-                  </button>
-                </form>
+                    ایمیل خود را بررسی کنید و
+                    روی لینک ورود کلیک کنید.
+                    پس از تأیید، به صورت
+                    خودکار وارد Cardly می‌شوید.
+                  </p>
 
-                <div className="mt-6 text-center">
-                  <button className="text-[10px] text-slate-500 hover:text-white transition">
-                    کد را دریافت نکردید؟ ارسال مجدد
-                  </button>
                 </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+
+              </div>
+
+            </div>
+          )}
+
+
+          {/* =================================================
+              ERROR
+          ================================================= */}
+
+          {error && (
+            <div
+              className="
+                mt-5
+                rounded-2xl
+                border
+                border-red-100
+                bg-red-50
+                p-4
+                text-center
+                text-sm
+                leading-6
+                text-red-600
+              "
+            >
+              {error}
+            </div>
+          )}
+
         </div>
 
-        {/* Back to Home */}
-        <div className="mt-6 text-center">
-          <Link href="/" className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-white transition">
-            <ArrowRight size={14} /> بازگشت به صفحه اصلی
-          </Link>
+
+        {/* =================================================
+            SECURITY NOTE
+        ================================================= */}
+
+        <div
+          className="
+            mt-5
+            flex
+            items-center
+            justify-center
+            gap-2
+            text-xs
+            text-gray-400
+          "
+        >
+
+          <span>🔒</span>
+
+          <span>
+            ورود امن بدون ذخیره رمز عبور
+          </span>
+
         </div>
+
+
+        {/* =================================================
+            FOOTER
+        ================================================= */}
+
+        <p
+          className="
+            mt-5
+            text-center
+            text-xs
+            leading-6
+            text-gray-400
+          "
+        >
+          با ورود به Cardly، قوانین و
+          شرایط استفاده را می‌پذیرید.
+        </p>
+
       </div>
-    </div>
+
+    </main>
   );
 }
+

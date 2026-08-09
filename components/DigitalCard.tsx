@@ -14,9 +14,11 @@ export type Member = {
   membershipId: string;
   joinDate: string;
   expireDate: string;
-  status: string;
+  status: string; 
   location: string;
 };
+
+
 
 type DigitalCardProps = {
   member: Member;
