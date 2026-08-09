@@ -201,7 +201,7 @@ export default function EditCardPage() {
             "",
 
           slug:
-            card.slug ||
+            
             "",
 
           qr_code:

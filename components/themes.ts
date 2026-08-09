@@ -1,4 +1,4 @@
-import { ThemeConfig, Member } from "@/components/CardSidebar";
+import { ThemeConfig } from "@/components/CardSidebar";
 
 
 export const THEMES: ThemeConfig[] = [
@@ -126,13 +126,3 @@ export const THEMES: ThemeConfig[] = [
 
 ];
 
-export const MEMBER_DATA: Member = {
-  name: "احمدرضا",
-  avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=300",
-  slug: "ahmad-reza",
-  membershipId: "CARD-20498",
-  joinDate: "۱۴۰۳",
-  expireDate: "۱۴۰۵",
-  status: "ACTIVE",
-  location: "تهران، ایران",
-};
