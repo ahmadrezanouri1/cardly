@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -34,8 +33,6 @@ import {
   Sparkles,
   ShieldCheck,
   Ticket,
-  ArrowDown,
-  ArrowRight,
   MoveHorizontal,
   MoveVertical,
   ChevronDown,
@@ -44,28 +41,18 @@ import {
   Clock3,
   Armchair,
   PlaneTakeoff,
-  Clapperboard,
   Goal,
   Mic2,
   PartyPopper,
   Gem,
-  Star,
-  Camera,
-  Users,
-  Utensils,
+  Clapperboard,
 } from "lucide-react";
-
-
-// ======================================================
-// TYPES
-// ======================================================
 
 type LayoutMode = "horizontal" | "vertical";
 
-
-// ======================================================
-// CATEGORY CONFIG
-// ======================================================
+/* =========================================================
+   CATEGORY CONFIG
+========================================================= */
 
 const categoriesConfig: Record<string, any> = {
   flight: {
@@ -73,7 +60,6 @@ const categoriesConfig: Record<string, any> = {
     label: "پرواز",
     icon: Plane,
     defaultBadge: "EMIRATES BOARDING PASS",
-    color: "emerald",
   },
 
   concert: {
@@ -81,7 +67,6 @@ const categoriesConfig: Record<string, any> = {
     label: "کنسرت",
     icon: Music,
     defaultBadge: "LIVE CONCERT PASS",
-    color: "purple",
   },
 
   football: {
@@ -89,7 +74,6 @@ const categoriesConfig: Record<string, any> = {
     label: "فوتبال",
     icon: Trophy,
     defaultBadge: "MATCH VIP TICKET",
-    color: "green",
   },
 
   cinema: {
@@ -97,7 +81,6 @@ const categoriesConfig: Record<string, any> = {
     label: "سینما",
     icon: Film,
     defaultBadge: "IMAX MOVIE PASS",
-    color: "red",
   },
 
   membership: {
@@ -105,7 +88,6 @@ const categoriesConfig: Record<string, any> = {
     label: "عضویت",
     icon: Crown,
     defaultBadge: "VIP ACCESS CARD",
-    color: "gold",
   },
 
   theater: {
@@ -113,7 +95,6 @@ const categoriesConfig: Record<string, any> = {
     label: "تئاتر",
     icon: Drama,
     defaultBadge: "ROYAL SHOW PASS",
-    color: "purple",
   },
 
   wedding: {
@@ -121,7 +102,6 @@ const categoriesConfig: Record<string, any> = {
     label: "عروسی",
     icon: Heart,
     defaultBadge: "SPECIAL INVITATION",
-    color: "rose",
   },
 
   party: {
@@ -129,14 +109,12 @@ const categoriesConfig: Record<string, any> = {
     label: "جشن / تولد",
     icon: Cake,
     defaultBadge: "GUEST ENTRY PASS",
-    color: "pink",
   },
 };
 
-
-// ======================================================
-// 40 CARD THEMES
-// ======================================================
+/* =========================================================
+   40 THEMES
+========================================================= */
 
 const themesConfig = [
   {
@@ -147,7 +125,6 @@ const themesConfig = [
     stub: "bg-emerald-950 text-white",
     accent: "text-emerald-600",
   },
-
   {
     id: "dark-emerald",
     label: "Dark Emerald",
@@ -156,7 +133,6 @@ const themesConfig = [
     stub: "bg-[#01140e] text-emerald-200",
     accent: "text-emerald-400",
   },
-
   {
     id: "black",
     label: "Black",
@@ -165,7 +141,6 @@ const themesConfig = [
     stub: "bg-black text-white",
     accent: "text-emerald-400",
   },
-
   {
     id: "white",
     label: "Pure White",
@@ -174,7 +149,6 @@ const themesConfig = [
     stub: "bg-slate-900 text-white",
     accent: "text-slate-700",
   },
-
   {
     id: "cyber",
     label: "Cyber Neon",
@@ -183,7 +157,6 @@ const themesConfig = [
     stub: "bg-black text-lime-400",
     accent: "text-lime-300",
   },
-
   {
     id: "gold",
     label: "Royal Gold",
@@ -192,7 +165,6 @@ const themesConfig = [
     stub: "bg-[#1c1917] text-amber-300",
     accent: "text-amber-600",
   },
-
   {
     id: "ocean",
     label: "Ocean",
@@ -201,7 +173,6 @@ const themesConfig = [
     stub: "bg-sky-950 text-white",
     accent: "text-sky-600",
   },
-
   {
     id: "crimson",
     label: "Crimson",
@@ -210,7 +181,6 @@ const themesConfig = [
     stub: "bg-rose-950 text-white",
     accent: "text-rose-600",
   },
-
   {
     id: "purple",
     label: "Royal Purple",
@@ -219,7 +189,6 @@ const themesConfig = [
     stub: "bg-purple-950 text-white",
     accent: "text-purple-600",
   },
-
   {
     id: "midnight",
     label: "Midnight",
@@ -228,7 +197,6 @@ const themesConfig = [
     stub: "bg-indigo-950 text-indigo-200",
     accent: "text-indigo-400",
   },
-
   {
     id: "rose",
     label: "Rose",
@@ -237,7 +205,6 @@ const themesConfig = [
     stub: "bg-pink-950 text-white",
     accent: "text-pink-600",
   },
-
   {
     id: "lavender",
     label: "Lavender",
@@ -246,7 +213,6 @@ const themesConfig = [
     stub: "bg-violet-950 text-white",
     accent: "text-violet-600",
   },
-
   {
     id: "orange",
     label: "Orange",
@@ -255,7 +221,6 @@ const themesConfig = [
     stub: "bg-orange-950 text-white",
     accent: "text-orange-600",
   },
-
   {
     id: "sunset",
     label: "Sunset",
@@ -264,7 +229,6 @@ const themesConfig = [
     stub: "bg-red-950 text-white",
     accent: "text-orange-600",
   },
-
   {
     id: "teal",
     label: "Teal",
@@ -273,7 +237,6 @@ const themesConfig = [
     stub: "bg-teal-950 text-white",
     accent: "text-teal-600",
   },
-
   {
     id: "cyan",
     label: "Cyan",
@@ -282,7 +245,6 @@ const themesConfig = [
     stub: "bg-cyan-950 text-white",
     accent: "text-cyan-600",
   },
-
   {
     id: "blue",
     label: "Royal Blue",
@@ -291,7 +253,6 @@ const themesConfig = [
     stub: "bg-blue-950 text-white",
     accent: "text-blue-600",
   },
-
   {
     id: "indigo",
     label: "Indigo",
@@ -300,7 +261,6 @@ const themesConfig = [
     stub: "bg-indigo-950 text-white",
     accent: "text-indigo-600",
   },
-
   {
     id: "lime",
     label: "Lime",
@@ -309,7 +269,6 @@ const themesConfig = [
     stub: "bg-lime-950 text-lime-200",
     accent: "text-lime-700",
   },
-
   {
     id: "forest",
     label: "Forest",
@@ -318,7 +277,6 @@ const themesConfig = [
     stub: "bg-green-950 text-white",
     accent: "text-green-700",
   },
-
   {
     id: "mint",
     label: "Mint",
@@ -327,7 +285,6 @@ const themesConfig = [
     stub: "bg-emerald-950 text-white",
     accent: "text-emerald-700",
   },
-
   {
     id: "aqua",
     label: "Aqua",
@@ -336,7 +293,6 @@ const themesConfig = [
     stub: "bg-cyan-950 text-white",
     accent: "text-cyan-700",
   },
-
   {
     id: "wine",
     label: "Wine",
@@ -345,7 +301,6 @@ const themesConfig = [
     stub: "bg-black text-red-200",
     accent: "text-red-700",
   },
-
   {
     id: "coffee",
     label: "Coffee",
@@ -354,7 +309,6 @@ const themesConfig = [
     stub: "bg-stone-950 text-white",
     accent: "text-amber-700",
   },
-
   {
     id: "sand",
     label: "Sand",
@@ -363,7 +317,6 @@ const themesConfig = [
     stub: "bg-stone-900 text-white",
     accent: "text-amber-700",
   },
-
   {
     id: "ice",
     label: "Ice",
@@ -372,7 +325,6 @@ const themesConfig = [
     stub: "bg-slate-900 text-white",
     accent: "text-sky-600",
   },
-
   {
     id: "steel",
     label: "Steel",
@@ -381,7 +333,6 @@ const themesConfig = [
     stub: "bg-slate-950 text-white",
     accent: "text-slate-700",
   },
-
   {
     id: "plum",
     label: "Plum",
@@ -390,7 +341,6 @@ const themesConfig = [
     stub: "bg-fuchsia-950 text-white",
     accent: "text-fuchsia-700",
   },
-
   {
     id: "magenta",
     label: "Magenta",
@@ -399,7 +349,6 @@ const themesConfig = [
     stub: "bg-fuchsia-950 text-white",
     accent: "text-fuchsia-600",
   },
-
   {
     id: "coral",
     label: "Coral",
@@ -408,7 +357,6 @@ const themesConfig = [
     stub: "bg-rose-950 text-white",
     accent: "text-rose-600",
   },
-
   {
     id: "yellow",
     label: "Yellow",
@@ -417,7 +365,6 @@ const themesConfig = [
     stub: "bg-yellow-950 text-yellow-200",
     accent: "text-yellow-700",
   },
-
   {
     id: "amber",
     label: "Amber",
@@ -426,7 +373,6 @@ const themesConfig = [
     stub: "bg-amber-950 text-white",
     accent: "text-amber-700",
   },
-
   {
     id: "sky",
     label: "Sky",
@@ -435,7 +381,6 @@ const themesConfig = [
     stub: "bg-sky-950 text-white",
     accent: "text-sky-700",
   },
-
   {
     id: "navy",
     label: "Navy",
@@ -444,7 +389,6 @@ const themesConfig = [
     stub: "bg-blue-950 text-white",
     accent: "text-blue-800",
   },
-
   {
     id: "mint-dark",
     label: "Dark Mint",
@@ -453,7 +397,6 @@ const themesConfig = [
     stub: "bg-[#021b1a] text-teal-200",
     accent: "text-teal-300",
   },
-
   {
     id: "neon-purple",
     label: "Neon Purple",
@@ -462,7 +405,6 @@ const themesConfig = [
     stub: "bg-black text-purple-400",
     accent: "text-purple-300",
   },
-
   {
     id: "neon-blue",
     label: "Neon Blue",
@@ -471,7 +413,6 @@ const themesConfig = [
     stub: "bg-black text-blue-400",
     accent: "text-blue-300",
   },
-
   {
     id: "neon-red",
     label: "Neon Red",
@@ -480,7 +421,6 @@ const themesConfig = [
     stub: "bg-black text-red-400",
     accent: "text-red-300",
   },
-
   {
     id: "carbon",
     label: "Carbon",
@@ -489,7 +429,6 @@ const themesConfig = [
     stub: "bg-black text-zinc-200",
     accent: "text-emerald-400",
   },
-
   {
     id: "luxury",
     label: "Luxury",
@@ -500,29 +439,27 @@ const themesConfig = [
   },
 ];
 
-
-// ======================================================
-// TYPE-SPECIFIC VISUAL
-// ======================================================
+/* =========================================================
+   TYPE VISUAL
+========================================================= */
 
 function TypeVisual({
   activeType,
-  theme,
 }: {
   activeType: string;
-  theme: any;
 }) {
   const common =
-    "absolute opacity-[0.07] pointer-events-none";
+    "absolute pointer-events-none opacity-[0.055] select-none";
 
   switch (activeType) {
     case "flight":
       return (
         <>
           <PlaneTakeoff
-            className={`${common} w-52 h-52 -right-8 -bottom-12 rotate-[-18deg]`}
+            className={`${common} w-[clamp(140px,25vw,280px)] h-[clamp(140px,25vw,280px)] right-[-20px] bottom-[-50px] rotate-[-18deg]`}
           />
-          <div className="absolute right-5 bottom-5 text-[8px] font-mono tracking-[0.3em] opacity-30">
+
+          <div className="absolute right-5 bottom-3 text-[7px] font-mono tracking-[0.3em] opacity-30">
             BOARDING • GATE • DEPARTURE
           </div>
         </>
@@ -532,9 +469,10 @@ function TypeVisual({
       return (
         <>
           <Music
-            className={`${common} w-56 h-56 right-0 bottom-[-25px] rotate-12`}
+            className={`${common} w-[clamp(140px,25vw,280px)] h-[clamp(140px,25vw,280px)] right-[-10px] bottom-[-45px] rotate-12`}
           />
-          <div className="absolute right-5 bottom-5 text-[8px] font-mono tracking-[0.3em] opacity-30">
+
+          <div className="absolute right-5 bottom-3 text-[7px] font-mono tracking-[0.3em] opacity-30">
             LIVE • SOUND • STAGE
           </div>
         </>
@@ -544,9 +482,10 @@ function TypeVisual({
       return (
         <>
           <Goal
-            className={`${common} w-60 h-60 right-[-20px] bottom-[-35px]`}
+            className={`${common} w-[clamp(140px,25vw,280px)] h-[clamp(140px,25vw,280px)] right-[-25px] bottom-[-55px]`}
           />
-          <div className="absolute right-5 bottom-5 text-[8px] font-mono tracking-[0.3em] opacity-30">
+
+          <div className="absolute right-5 bottom-3 text-[7px] font-mono tracking-[0.3em] opacity-30">
             MATCH • STADIUM • KICK OFF
           </div>
         </>
@@ -556,9 +495,10 @@ function TypeVisual({
       return (
         <>
           <Clapperboard
-            className={`${common} w-56 h-56 right-[-5px] bottom-[-30px] rotate-[-8deg]`}
+            className={`${common} w-[clamp(140px,25vw,280px)] h-[clamp(140px,25vw,280px)] right-[-15px] bottom-[-45px] rotate-[-8deg]`}
           />
-          <div className="absolute right-5 bottom-5 text-[8px] font-mono tracking-[0.3em] opacity-30">
+
+          <div className="absolute right-5 bottom-3 text-[7px] font-mono tracking-[0.3em] opacity-30">
             IMAX • SCREEN • MOVIE
           </div>
         </>
@@ -568,9 +508,10 @@ function TypeVisual({
       return (
         <>
           <Gem
-            className={`${common} w-56 h-56 right-0 bottom-[-25px]`}
+            className={`${common} w-[clamp(140px,25vw,280px)] h-[clamp(140px,25vw,280px)] right-[-10px] bottom-[-45px]`}
           />
-          <div className="absolute right-5 bottom-5 text-[8px] font-mono tracking-[0.3em] opacity-30">
+
+          <div className="absolute right-5 bottom-3 text-[7px] font-mono tracking-[0.3em] opacity-30">
             MEMBER • VIP • ACCESS
           </div>
         </>
@@ -580,9 +521,10 @@ function TypeVisual({
       return (
         <>
           <Drama
-            className={`${common} w-56 h-56 right-0 bottom-[-20px]`}
+            className={`${common} w-[clamp(140px,25vw,280px)] h-[clamp(140px,25vw,280px)] right-[-10px] bottom-[-40px]`}
           />
-          <div className="absolute right-5 bottom-5 text-[8px] font-mono tracking-[0.3em] opacity-30">
+
+          <div className="absolute right-5 bottom-3 text-[7px] font-mono tracking-[0.3em] opacity-30">
             STAGE • SHOW • PERFORMANCE
           </div>
         </>
@@ -592,9 +534,10 @@ function TypeVisual({
       return (
         <>
           <Heart
-            className={`${common} w-56 h-56 right-0 bottom-[-20px]`}
+            className={`${common} w-[clamp(140px,25vw,280px)] h-[clamp(140px,25vw,280px)] right-[-10px] bottom-[-40px]`}
           />
-          <div className="absolute right-5 bottom-5 text-[8px] font-mono tracking-[0.3em] opacity-30">
+
+          <div className="absolute right-5 bottom-3 text-[7px] font-mono tracking-[0.3em] opacity-30">
             LOVE • FOREVER • TOGETHER
           </div>
         </>
@@ -604,9 +547,10 @@ function TypeVisual({
       return (
         <>
           <PartyPopper
-            className={`${common} w-56 h-56 right-0 bottom-[-20px] rotate-[-10deg]`}
+            className={`${common} w-[clamp(140px,25vw,280px)] h-[clamp(140px,25vw,280px)] right-[-10px] bottom-[-40px] rotate-[-10deg]`}
           />
-          <div className="absolute right-5 bottom-5 text-[8px] font-mono tracking-[0.3em] opacity-30">
+
+          <div className="absolute right-5 bottom-3 text-[7px] font-mono tracking-[0.3em] opacity-30">
             PARTY • CELEBRATION • FUN
           </div>
         </>
@@ -617,10 +561,78 @@ function TypeVisual({
   }
 }
 
+/* =========================================================
+   PUNCH HOLES
+========================================================= */
 
-// ======================================================
-// TICKET COMPONENT
-// ======================================================
+function PunchHoles({
+  vertical,
+}: {
+  vertical: boolean;
+}) {
+  const count = vertical ? 12 : 16;
+
+  return (
+    <div
+      className={
+        vertical
+          ? "absolute left-0 right-0 top-1/2 -translate-y-1/2 flex justify-between px-2 pointer-events-none z-30"
+          : "absolute top-0 bottom-0 left-1/2 -translate-x-1/2 flex flex-col justify-between py-2 pointer-events-none z-30"
+      }
+    >
+      {Array.from({ length: count }).map((_, index) => (
+        <span
+          key={index}
+          className="
+            block
+            w-[13px]
+            h-[13px]
+            sm:w-[15px]
+            sm:h-[15px]
+            rounded-full
+            bg-transparent
+            border-2
+            border-slate-300/70
+            shadow-[inset_0_0_0_2px_rgba(255,255,255,.75)]
+          "
+        />
+      ))}
+    </div>
+  );
+}
+
+/* =========================================================
+   INFO ITEM
+========================================================= */
+
+function InfoItem({
+  icon,
+  label,
+  value,
+  theme,
+}: any) {
+  return (
+    <div className="min-w-0">
+      <div
+        className={`flex items-center gap-1 text-[7px] sm:text-[8px] font-black tracking-widest uppercase ${theme.accent}`}
+      >
+        <span className="[&>svg]:w-3 [&>svg]:h-3">
+          {icon}
+        </span>
+
+        {label}
+      </div>
+
+      <div className="text-[9px] sm:text-[10px] font-black font-mono mt-0.5 truncate">
+        {value}
+      </div>
+    </div>
+  );
+}
+
+/* =========================================================
+   CARD
+========================================================= */
 
 function Dynamic3DTicket({
   cardData,
@@ -630,7 +642,8 @@ function Dynamic3DTicket({
   ticketUrl,
   isFlipped,
   layout,
-  cardCaptureRef,
+  frontRef,
+  backRef,
 }: any) {
   const [transformStyle, setTransformStyle] =
     useState("");
@@ -639,12 +652,22 @@ function Dynamic3DTicket({
     categoriesConfig[activeType] ||
     categoriesConfig.concert;
 
-  const isVertical = layout === "vertical";
+  const CategoryIcon = cat.icon;
+
+  const isVertical =
+    layout === "vertical";
 
   const handleMouseMove = (
     e: React.MouseEvent<HTMLDivElement>
   ) => {
     if (isFlipped) return;
+
+    if (
+      typeof window !== "undefined" &&
+      window.innerWidth < 768
+    ) {
+      return;
+    }
 
     const rect =
       e.currentTarget.getBoundingClientRect();
@@ -660,13 +683,13 @@ function Dynamic3DTicket({
       rect.height / 2;
 
     const rotateX =
-      (-y / rect.height) * 8;
+      (-y / rect.height) * 5;
 
     const rotateY =
-      (x / rect.width) * 8;
+      (x / rect.width) * 5;
 
     setTransformStyle(
-      `perspective(1400px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.025)`
+      `perspective(1400px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.015)`
     );
   };
 
@@ -678,11 +701,12 @@ function Dynamic3DTicket({
     <div
       className={`
         relative
-        ${isVertical
-          ? "w-[330px] h-[520px] sm:w-[380px] sm:h-[590px]"
-          : "w-full max-w-[850px] aspect-[2.28/1]"
+        w-full
+        ${
+          isVertical
+            ? "max-w-[390px] aspect-[0.63]"
+            : "max-w-[900px] aspect-[2.28/1]"
         }
-        [perspective:1600px]
       `}
     >
       <div
@@ -694,80 +718,84 @@ function Dynamic3DTicket({
             `perspective(1400px) rotateX(0deg) rotateY(${
               isFlipped ? 180 : 0
             }deg)`,
-          transition:
-            "transform .45s cubic-bezier(.2,.8,.2,1)",
         }}
         className="
           relative
           w-full
           h-full
           [transform-style:preserve-3d]
+          transition-transform
+          duration-500
+          ease-out
           cursor-pointer
         "
       >
-
-        {/* ==================================================
+        {/* =================================================
             FRONT
-        ================================================== */}
+        ================================================= */}
 
         <div
-          ref={!isFlipped ? cardCaptureRef : undefined}
+          ref={frontRef}
           className={`
-            absolute inset-0
-            [backface-visibility:hidden]
+            absolute
+            inset-0
             overflow-hidden
-            ${isVertical
-              ? "rounded-[34px]"
-              : "rounded-[30px]"
-            }
-            shadow-[0_30px_70px_rgba(0,0,0,.28)]
-            border border-black/5
+            [backface-visibility:hidden]
+            border
+            border-black/5
+            shadow-[0_25px_70px_rgba(0,0,0,.24)]
             flex
-            ${isVertical
-              ? "flex-col"
-              : "flex-row"
+            ${
+              isVertical
+                ? "flex-col rounded-[clamp(20px,5vw,34px)]"
+                : "flex-row rounded-[clamp(18px,3vw,30px)]"
             }
           `}
         >
-
           {/* SPINE */}
 
           <div
             className={`
               ${theme.spine}
               shrink-0
+              flex
+              items-center
+              justify-between
               ${
                 isVertical
-                  ? "w-full h-[78px] flex-row px-6"
-                  : "w-[68px] h-full flex-col py-6"
+                  ? "w-full h-[14%] min-h-[55px] px-[5%]"
+                  : "w-[7.5%] min-w-[52px] h-full flex-col py-[4%]"
               }
-              flex
-              justify-between
-              items-center
             `}
           >
-            <div className="
-              w-8 h-8
-              rounded-xl
-              bg-emerald-400
-              text-black
-              font-black
-              flex
-              items-center
-              justify-center
-              shadow-lg
-            ">
+            <div
+              className="
+                w-7 h-7
+                sm:w-8 sm:h-8
+                rounded-xl
+                bg-emerald-400
+                text-black
+                font-black
+                flex
+                items-center
+                justify-center
+                shadow-lg
+                shrink-0
+              "
+            >
               C
             </div>
 
             <div
               className={`
-                text-[9px]
+                text-[7px]
+                sm:text-[9px]
                 font-mono
-                tracking-[.22em]
+                tracking-[.18em]
                 font-bold
                 uppercase
                 opacity-80
+                text-center
                 ${
                   isVertical
                     ? ""
@@ -778,158 +806,123 @@ function Dynamic3DTicket({
               CARDLY OFFICIAL PASS
             </div>
 
-            <Sparkles className="w-4 h-4" />
+            <Sparkles className="w-4 h-4 shrink-0" />
           </div>
-
 
           {/* MAIN */}
 
           <div
             className={`
               ${theme.body}
-              flex-1
-              p-6
               relative
+              flex-1
+              min-w-0
+              min-h-0
               overflow-hidden
               flex
               flex-col
               justify-between
+              ${
+                isVertical
+                  ? "p-[5%]"
+                  : "p-[4%]"
+              }
             `}
           >
-
             <TypeVisual
               activeType={activeType}
-              theme={theme}
             />
 
             {/* HEADER */}
 
-            <div className="relative z-10 flex justify-between items-start gap-4">
+            <div className="relative z-10 flex justify-between items-start gap-3">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-1.5 text-[7px] sm:text-[9px] font-black uppercase tracking-widest opacity-70">
+                  <CategoryIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
 
-              <div className="min-w-0">
-
-                <div className="
-                  flex
-                  items-center
-                  gap-1.5
-                  text-[9px]
-                  font-black
-                  uppercase
-                  tracking-widest
-                  opacity-70
-                ">
-                  <cat.icon className="w-3.5 h-3.5" />
-                  <span>
+                  <span className="truncate">
                     {cardData?.organizer ||
                       cat.defaultBadge}
                   </span>
                 </div>
 
-                <h1 className="
-                  text-3xl
-                  sm:text-4xl
-                  font-black
-                  uppercase
-                  tracking-tight
-                  mt-1
-                  truncate
-                ">
+                <h1 className="text-[clamp(19px,3.5vw,38px)] leading-none font-black uppercase tracking-tight mt-1 truncate">
                   {cardData?.title ||
                     activeType.toUpperCase()}
                 </h1>
 
                 <p
                   className={`
-                    text-[10px]
+                    text-[7px]
+                    sm:text-[10px]
                     font-mono
                     font-bold
                     tracking-widest
                     uppercase
                     ${theme.accent}
+                    truncate
                   `}
                 >
                   {cardData?.receiver_name
                     ? `PASS FOR: ${cardData.receiver_name}`
                     : "VIP ACCESS TICKET"}
                 </p>
-
               </div>
 
-
-              <div className="
-                w-12 h-12
-                rounded-2xl
-                border border-current/10
-                flex items-center
-                justify-center
-                shrink-0
-                bg-black/[.03]
-              ">
-                <cat.icon className="w-6 h-6" />
+              <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl border border-current/10 flex items-center justify-center shrink-0 bg-black/[.03]">
+                <CategoryIcon className="w-4 h-4 sm:w-6 sm:h-6" />
               </div>
-
             </div>
 
-
-            {/* TYPE-SPECIFIC INFO */}
+            {/* FLIGHT */}
 
             {activeType === "flight" && (
-              <div className="
-                relative z-10
-                flex items-center
-                justify-center
-                gap-4
-                my-2
-              ">
-                <span className="font-mono font-black text-xl">
+              <div className="relative z-10 flex items-center justify-center gap-3 sm:gap-5 my-1">
+                <span className="font-mono font-black text-sm sm:text-xl">
                   {cardData?.origin || "THR"}
                 </span>
 
-                <Plane className="
-                  w-5 h-5
-                  text-emerald-600
-                  rotate-90
-                " />
+                <Plane className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600 rotate-90" />
 
-                <span className="font-mono font-black text-xl">
-                  {cardData?.destination || "DXB"}
+                <span className="font-mono font-black text-sm sm:text-xl">
+                  {cardData?.destination ||
+                    "DXB"}
                 </span>
               </div>
             )}
+
+            {/* CINEMA */}
 
             {activeType === "cinema" && (
-              <div className="
-                relative z-10
-                flex items-center gap-3
-                text-xs font-black
-              ">
-                <Clapperboard className="w-4 h-4" />
+              <div className="relative z-10 flex items-center gap-2 text-[9px] sm:text-xs font-black">
+                <Clapperboard className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+
                 <span>
-                  SCREEN {cardData?.section || "IMAX 01"}
+                  SCREEN{" "}
+                  {cardData?.section ||
+                    "IMAX 01"}
                 </span>
               </div>
             )}
 
+            {/* CONCERT */}
+
             {activeType === "concert" && (
-              <div className="
-                relative z-10
-                flex items-center gap-3
-                text-xs font-black
-              ">
-                <Mic2 className="w-4 h-4" />
+              <div className="relative z-10 flex items-center gap-2 text-[9px] sm:text-xs font-black">
+                <Mic2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+
                 <span>
                   LIVE PERFORMANCE
                 </span>
               </div>
             )}
 
+            {/* FOOTBALL */}
+
             {activeType === "football" && (
-              <div className="
-                relative z-10
-                flex items-center gap-3
-                text-xs font-black
-              ">
-                <Goal className="w-4 h-4" />
+              <div className="relative z-10 flex items-center gap-2 text-[9px] sm:text-xs font-black">
+                <Goal className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+
                 <span>
                   VIP MATCH ACCESS
                 </span>
@@ -940,21 +933,23 @@ function Dynamic3DTicket({
 
             <div
               className={`
-                relative z-10
+                relative
+                z-10
                 grid
                 ${
                   isVertical
                     ? "grid-cols-2"
                     : "grid-cols-3"
                 }
-                gap-x-5
-                gap-y-3
+                gap-x-3
+                sm:gap-x-5
+                gap-y-2
                 border-y
                 border-current/10
-                py-4
+                py-2
+                sm:py-4
               `}
             >
-
               <InfoItem
                 icon={<CalendarDays />}
                 label={
@@ -1030,23 +1025,16 @@ function Dynamic3DTicket({
                 value="CONFIRMED"
                 theme={theme}
               />
-
             </div>
-
 
             {/* LOCATION */}
 
-            <div className="
-              relative z-10
-              flex items-center
-              justify-between
-              gap-4
-            ">
-
+            <div className="relative z-10 flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <span
                   className={`
-                    text-[8px]
+                    text-[6px]
+                    sm:text-[8px]
                     font-black
                     tracking-widest
                     uppercase
@@ -1057,86 +1045,40 @@ function Dynamic3DTicket({
                   LOCATION / VENUE
                 </span>
 
-                <span className="
-                  text-[10px]
-                  font-black
-                  font-mono
-                  truncate
-                  block
-                ">
+                <span className="text-[8px] sm:text-[10px] font-black font-mono truncate block">
                   {cardData?.location ||
                     "TEHRAN INTERNATIONAL"}
                 </span>
               </div>
 
               <div className="shrink-0">
-                <div className="
-                  w-28
-                  h-5
-                  bg-[repeating-linear-gradient(90deg,#000,#000_2px,transparent_2px,transparent_4px)]
-                  opacity-70
-                " />
+                <div className="w-16 sm:w-28 h-3 sm:h-5 bg-[repeating-linear-gradient(90deg,currentColor,currentColor_2px,transparent_2px,transparent_4px)] opacity-60" />
 
-                <span className="
-                  text-[7px]
-                  font-mono
-                  tracking-widest
-                  block
-                  text-right
-                ">
+                <span className="text-[5px] sm:text-[7px] font-mono tracking-widest block text-right">
                   839201938201
                 </span>
               </div>
-
             </div>
-
           </div>
-
 
           {/* PERFORATION */}
 
           <div
             className={`
               relative
-              bg-slate-300
+              bg-transparent
+              shrink-0
               ${
                 isVertical
-                  ? "w-full h-[2px]"
-                  : "w-[2px] h-full"
+                  ? "w-full h-[2px] border-t border-dashed border-slate-300"
+                  : "w-[2px] h-full border-l border-dashed border-slate-300"
               }
-              shrink-0
             `}
           >
-
-            <div
-              className={`
-                absolute
-                ${
-                  isVertical
-                    ? "left-0 right-0 -top-[10px]"
-                    : "top-0 bottom-0 -left-[10px]"
-                }
-                flex
-                justify-between
-              `}
-            >
-
-              <div className="
-                w-5 h-5
-                rounded-full
-                bg-slate-900
-              />
-
-              <div className="
-                w-5 h-5
-                rounded-full
-                bg-slate-900
-              />
-
-            </div>
-
+            <PunchHoles
+              vertical={isVertical}
+            />
           </div>
-
 
           {/* QR STUB */}
 
@@ -1144,232 +1086,125 @@ function Dynamic3DTicket({
             className={`
               ${theme.stub}
               shrink-0
-              ${
-                isVertical
-                  ? "w-full h-[150px]"
-                  : "w-[220px] h-full"
-              }
-              p-5
               flex
+              items-center
+              justify-between
+              text-center
               ${
                 isVertical
-                  ? "flex-row"
-                  : "flex-col"
+                  ? "w-full h-[25%] min-h-[125px] flex-row px-[6%] py-[3%]"
+                  : "w-[24%] min-w-[170px] h-full flex-col p-[3%]"
               }
-              justify-between
-              items-center
-              text-center
             `}
           >
-
             <div>
-              <span className="
-                text-[8px]
-                font-mono
-                tracking-widest
-                uppercase
-                opacity-70
-              ">
+              <span className="text-[6px] sm:text-[8px] font-mono tracking-widest uppercase opacity-70">
                 VERIFICATION ID
               </span>
 
-              <span className="
-                text-xs
-                font-mono
-                font-black
-                block
-              ">
+              <span className="text-[8px] sm:text-xs font-mono font-black block">
                 {ticketId}
               </span>
             </div>
 
-
-            <div className="
-              bg-white
-              p-2
-              rounded-2xl
-              shadow-xl
-            ">
+            <div className="bg-white p-1.5 sm:p-2 rounded-xl sm:rounded-2xl shadow-xl shrink-0">
               <img
-                src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(
+                src={`https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(
                   ticketUrl
                 )}`}
                 alt="QR"
                 className="
-                  w-24
-                  h-24
-                  sm:w-28
-                  sm:h-28
+                  w-[65px]
+                  h-[65px]
+                  sm:w-[100px]
+                  sm:h-[100px]
+                  md:w-[115px]
+                  md:h-[115px]
                 "
               />
             </div>
 
-
-            <span className="
-              text-[8px]
-              font-bold
-              tracking-widest
-              uppercase
-              opacity-80
-            ">
+            <span className="text-[6px] sm:text-[8px] font-bold tracking-widest uppercase opacity-80">
               ✦ SCAN FOR ENTRY ✦
             </span>
-
           </div>
-
         </div>
 
-
-        {/* ==================================================
+        {/* =================================================
             BACK
-        ================================================== */}
+        ================================================= */}
 
         <div
-          ref={isFlipped ? cardCaptureRef : undefined}
+          ref={backRef}
           className={`
-            absolute inset-0
+            absolute
+            inset-0
             [backface-visibility:hidden]
             [transform:rotateY(180deg)]
-            rounded-[34px]
             overflow-hidden
             bg-slate-950
             text-white
             border
             border-emerald-500/20
-            p-8
+            ${
+              isVertical
+                ? "rounded-[clamp(20px,5vw,34px)]"
+                : "rounded-[clamp(18px,3vw,30px)]"
+            }
+            p-[5%]
             flex
             flex-col
             justify-between
             items-center
           `}
         >
+          <div className="flex items-center gap-2 text-center">
+            <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400 shrink-0" />
 
-          <div className="
-            flex
-            items-center
-            gap-2
-          ">
-            <ShieldCheck className="
-              w-5 h-5
-              text-emerald-400
-            " />
-
-            <span className="
-              font-mono
-              font-bold
-              text-xs
-              tracking-wider
-            ">
+            <span className="font-mono font-bold text-[7px] sm:text-xs tracking-wider">
               AUTHENTIC DIGITAL CARDLY TICKET
             </span>
           </div>
 
+          <div className="text-center opacity-40">
+            <Ticket className="w-9 h-9 sm:w-14 sm:h-14 mx-auto" />
 
-          <div className="
-            text-center
-            opacity-40
-          ">
-            <Ticket className="w-14 h-14 mx-auto" />
-
-            <p className="
-              mt-3
-              text-[9px]
-              font-mono
-              tracking-[.3em]
-            ">
+            <p className="mt-2 text-[6px] sm:text-[9px] font-mono tracking-[.3em]">
               CARDLY VERIFIED
             </p>
           </div>
 
-
-          <div className="
-            bg-white
-            p-4
-            rounded-3xl
-            shadow-2xl
-          ">
+          <div className="bg-white p-2 sm:p-4 rounded-2xl sm:rounded-3xl shadow-2xl">
             <img
-              src={`https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(
+              src={`https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=${encodeURIComponent(
                 ticketUrl
               )}`}
               alt="Back QR"
               className="
-                w-36
-                h-36
-                sm:w-44
-                sm:h-44
+                w-[120px]
+                h-[120px]
+                sm:w-[180px]
+                sm:h-[180px]
+                md:w-[220px]
+                md:h-[220px]
               "
             />
           </div>
 
-
-          <span className="
-            text-[9px]
-            font-mono
-            text-slate-400
-          ">
+          <span className="text-[7px] sm:text-[9px] font-mono text-slate-400">
             ID: {ticketId}
           </span>
-
         </div>
-
       </div>
     </div>
   );
 }
 
-
-// ======================================================
-// INFO ITEM
-// ======================================================
-
-function InfoItem({
-  icon,
-  label,
-  value,
-  theme,
-}: any) {
-  return (
-    <div>
-      <div
-        className={`
-          flex
-          items-center
-          gap-1
-          text-[8px]
-          font-black
-          tracking-widest
-          uppercase
-          ${theme.accent}
-        `}
-      >
-        <span className="opacity-80 [&>svg]:w-3 [&>svg]:h-3">
-          {icon}
-        </span>
-
-        {label}
-      </div>
-
-      <div className="
-        text-[10px]
-        font-black
-        font-mono
-        mt-0.5
-        truncate
-      ">
-        {value}
-      </div>
-    </div>
-  );
-}
-
-
-// ======================================================
-// MAIN
-// ======================================================
+/* =========================================================
+   MAIN PAGE
+========================================================= */
 
 function CardlyPageContent() {
-
   const params = useParams();
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -1378,7 +1213,10 @@ function CardlyPageContent() {
     (params?.id as string) ||
     "CRD-9021";
 
-  const captureRef =
+  const frontRef =
+    useRef<HTMLDivElement | null>(null);
+
+  const backRef =
     useRef<HTMLDivElement | null>(null);
 
   const [cardData, setCardData] =
@@ -1387,13 +1225,13 @@ function CardlyPageContent() {
   const [activeType, setActiveType] =
     useState(
       searchParams?.get("type") ||
-      "concert"
+        "concert"
     );
 
   const [activeThemeId, setActiveThemeId] =
     useState(
       searchParams?.get("theme") ||
-      "emerald"
+        "emerald"
     );
 
   const [layout, setLayout] =
@@ -1411,19 +1249,17 @@ function CardlyPageContent() {
   const [themeOpen, setThemeOpen] =
     useState(false);
 
-
-  // ======================================================
-  // FETCH
-  // ======================================================
+  /* =======================================================
+     FETCH CARD
+  ======================================================= */
 
   useEffect(() => {
-
     async function fetchCard() {
-
       try {
-
         const res = await fetch(
-          `/api/card?id=${encodeURIComponent(id)}`,
+          `/api/card?id=${encodeURIComponent(
+            id
+          )}`,
           {
             cache: "no-store",
           }
@@ -1431,7 +1267,8 @@ function CardlyPageContent() {
 
         if (!res.ok) return;
 
-        const json = await res.json();
+        const json =
+          await res.json();
 
         const fetchedData =
           Array.isArray(json.data)
@@ -1439,8 +1276,9 @@ function CardlyPageContent() {
             : json.data || json;
 
         if (fetchedData) {
-
-          setCardData(fetchedData);
+          setCardData(
+            fetchedData
+          );
 
           if (
             fetchedData.type &&
@@ -1452,44 +1290,41 @@ function CardlyPageContent() {
               fetchedData.type
             );
           }
-
         }
-
       } catch (error) {
         console.error(error);
       }
     }
 
     fetchCard();
-
   }, [id]);
 
-
-  // ======================================================
-  // CONFIG
-  // ======================================================
+  /* =======================================================
+     CONFIG
+  ======================================================= */
 
   const activeTheme =
     themesConfig.find(
       (theme) =>
-        theme.id === activeThemeId
-    ) || themesConfig[0];
+        theme.id ===
+        activeThemeId
+    ) ||
+    themesConfig[0];
 
   const ticketUrl =
     typeof window !== "undefined"
       ? window.location.href
       : `https://cardly.ir/c/${id}`;
 
-
-  // ======================================================
-  // TYPE CHANGE
-  // ======================================================
+  /* =======================================================
+     TYPE
+  ======================================================= */
 
   const handleTypeChange = (
     typeId: string
   ) => {
-
     setActiveType(typeId);
+    setIsFlipped(false);
 
     const p =
       new URLSearchParams(
@@ -1504,20 +1339,16 @@ function CardlyPageContent() {
         scroll: false,
       }
     );
-
   };
 
-
-  // ======================================================
-  // THEME CHANGE
-  // ======================================================
+  /* =======================================================
+     THEME
+  ======================================================= */
 
   const handleThemeChange = (
     themeId: string
   ) => {
-
     setActiveThemeId(themeId);
-
     setThemeOpen(false);
 
     const p =
@@ -1533,224 +1364,132 @@ function CardlyPageContent() {
         scroll: false,
       }
     );
-
   };
 
-
-  // ======================================================
-  // COPY
-  // ======================================================
+  /* =======================================================
+     COPY
+  ======================================================= */
 
   const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(
+        ticketUrl
+      );
 
-    await navigator.clipboard.writeText(
-      ticketUrl
-    );
+      setCopied(true);
 
-    setCopied(true);
-
-    setTimeout(
-      () => setCopied(false),
-      2000
-    );
-
+      setTimeout(
+        () => setCopied(false),
+        2000
+      );
+    } catch (error) {
+      console.error(error);
+    }
   };
 
+  /* =======================================================
+     DOWNLOAD ELEMENT
+  ======================================================= */
 
-  // ======================================================
-  // DOWNLOAD ONE SIDE
-  // ======================================================
+  const downloadElement = async (
+    element: HTMLElement,
+    filename: string
+  ) => {
+    const dataUrl =
+      await toPng(element, {
+        pixelRatio: 3,
+        cacheBust: true,
+        backgroundColor:
+          "transparent",
+        skipFonts: false,
+      });
 
-  const downloadCurrentSide =
+    const a =
+      document.createElement("a");
+
+    a.download = filename;
+    a.href = dataUrl;
+    a.click();
+  };
+
+  /* =======================================================
+     DOWNLOAD BOTH
+  ======================================================= */
+
+  const downloadBothSides =
     async () => {
-
-      if (!captureRef.current)
+      if (
+        !frontRef.current ||
+        !backRef.current
+      ) {
         return;
+      }
 
       try {
-
         setDownloading(true);
 
-        const dataUrl =
-          await toPng(
-            captureRef.current,
-            {
-              pixelRatio: 3,
-              cacheBust: true,
-              backgroundColor:
-                "transparent",
-            }
-          );
+        /*
+         * IMPORTANT:
+         * We capture refs directly.
+         * Therefore downloading both sides
+         * no longer depends on flip state.
+         */
 
-        const a =
-          document.createElement("a");
+        await downloadElement(
+          frontRef.current,
+          `Cardly-${id}-front.png`
+        );
 
-        a.download =
-          `Cardly-${id}-${
-            isFlipped
-              ? "back"
-              : "front"
-          }.png`;
+        await new Promise(
+          (resolve) =>
+            setTimeout(
+              resolve,
+              250
+            )
+        );
 
-        a.href = dataUrl;
-
-        a.click();
-
+        await downloadElement(
+          backRef.current,
+          `Cardly-${id}-back.png`
+        );
       } catch (error) {
-
         console.error(
           "Download error:",
           error
         );
-
       } finally {
-
         setDownloading(false);
-
       }
     };
 
+  /* =======================================================
+     LAYOUT
+  ======================================================= */
 
-  // ======================================================
-  // DOWNLOAD BOTH
-  // ======================================================
+  const changeLayout = (
+    mode: LayoutMode
+  ) => {
+    setLayout(mode);
+    setIsFlipped(false);
+  };
 
-  const downloadBothSides =
-    async () => {
-
-      if (!captureRef.current)
-        return;
-
-      try {
-
-        setDownloading(true);
-
-        /*
-         * First download front.
-         */
-
-        setIsFlipped(false);
-
-        await new Promise(
-          (resolve) =>
-            setTimeout(resolve, 350)
-        );
-
-        if (captureRef.current) {
-
-          const front =
-            await toPng(
-              captureRef.current,
-              {
-                pixelRatio: 3,
-                cacheBust: true,
-                backgroundColor:
-                  "transparent",
-              }
-            );
-
-          const frontLink =
-            document.createElement("a");
-
-          frontLink.download =
-            `Cardly-${id}-front.png`;
-
-          frontLink.href = front;
-
-          frontLink.click();
-
-        }
-
-
-        /*
-         * Then download back.
-         */
-
-        setIsFlipped(true);
-
-        await new Promise(
-          (resolve) =>
-            setTimeout(resolve, 500)
-        );
-
-        if (captureRef.current) {
-
-          const back =
-            await toPng(
-              captureRef.current,
-              {
-                pixelRatio: 3,
-                cacheBust: true,
-                backgroundColor:
-                  "transparent",
-              }
-            );
-
-          const backLink =
-            document.createElement("a");
-
-          backLink.download =
-            `Cardly-${id}-back.png`;
-
-          backLink.href = back;
-
-          backLink.click();
-
-        }
-
-      } catch (error) {
-
-        console.error(
-          "Download both sides error:",
-          error
-        );
-
-      } finally {
-
-        setIsFlipped(false);
-        setDownloading(false);
-
-      }
-
-    };
-
-
-  // ======================================================
-  // LAYOUT
-  // ======================================================
-
-  const changeLayout =
-    (mode: LayoutMode) => {
-
-      setLayout(mode);
-
-      /*
-       * Reset rotation when changing
-       * orientation.
-       */
-
-      setIsFlipped(false);
-
-    };
-
-
-  // ======================================================
-  // RENDER
-  // ======================================================
+  /* =======================================================
+     RENDER
+  ======================================================= */
 
   return (
-    <div className="
-      min-h-screen
-      bg-white
-      text-slate-950
-      flex
-      flex-col
-    ">
-
-
-      {/* ==================================================
+    <div
+      dir="rtl"
+      className="
+        min-h-screen
+        bg-slate-50
+        text-slate-900
+        overflow-x-hidden
+      "
+    >
+      {/* =================================================
           HEADER
-      ================================================== */}
+      ================================================= */}
 
       <header className="
         border-b
@@ -1761,35 +1500,32 @@ function CardlyPageContent() {
         top-0
         z-50
       ">
-
         <div className="
           max-w-7xl
           mx-auto
-          px-4
+          px-3
           sm:px-6
           py-3
         ">
-
           <div className="
             flex
             items-center
             justify-between
             gap-3
           ">
-
-            {/* BRAND */}
-
             <div className="
               flex
               items-center
-              gap-2.5
+              gap-2
             ">
-
               <div className="
-                w-9
-                h-9
+                w-8
+                h-8
+                sm:w-9
+                sm:h-9
                 bg-emerald-500
-                rounded-2xl
+                rounded-xl
+                sm:rounded-2xl
                 flex
                 items-center
                 justify-center
@@ -1802,23 +1538,20 @@ function CardlyPageContent() {
 
               <span className="
                 font-black
-                text-xl
+                text-lg
+                sm:text-xl
                 tracking-wider
               ">
                 CARDLY
               </span>
-
             </div>
-
-
-            {/* ACTIONS */}
 
             <div className="
               flex
               items-center
-              gap-2
+              gap-1.5
+              sm:gap-2
             ">
-
               <button
                 onClick={handleCopy}
                 className="
@@ -1829,8 +1562,8 @@ function CardlyPageContent() {
                   hover:bg-emerald-50
                   border
                   border-slate-200
-                  hover:border-emerald-200
-                  px-3
+                  px-2.5
+                  sm:px-3
                   py-2
                   rounded-xl
                   text-xs
@@ -1838,35 +1571,26 @@ function CardlyPageContent() {
                   transition
                 "
               >
-
                 {copied ? (
-                  <Check className="
-                    w-3.5
-                    h-3.5
-                    text-emerald-600
-                  " />
+                  <Check className="w-3.5 h-3.5 text-emerald-600" />
                 ) : (
-                  <Share2 className="
-                    w-3.5
-                    h-3.5
-                  " />
+                  <Share2 className="w-3.5 h-3.5" />
                 )}
 
-                <span className="
-                  hidden
-                  sm:block
-                ">
+                <span className="hidden sm:block">
                   {copied
                     ? "کپی شد"
                     : "اشتراک‌گذاری"}
                 </span>
-
               </button>
 
-
               <button
-                onClick={downloadBothSides}
-                disabled={downloading}
+                onClick={
+                  downloadBothSides
+                }
+                disabled={
+                  downloading
+                }
                 className="
                   flex
                   items-center
@@ -1874,7 +1598,8 @@ function CardlyPageContent() {
                   bg-emerald-500
                   hover:bg-emerald-400
                   text-black
-                  px-3.5
+                  px-3
+                  sm:px-3.5
                   py-2
                   rounded-xl
                   text-xs
@@ -1884,27 +1609,16 @@ function CardlyPageContent() {
                   disabled:opacity-50
                 "
               >
+                <Download className="w-3.5 h-3.5" />
 
-                <Download className="
-                  w-3.5
-                  h-3.5
-                " />
-
-                <span className="
-                  hidden
-                  sm:block
-                ">
+                <span className="hidden sm:block">
                   {downloading
                     ? "در حال دریافت..."
                     : "دانلود دو طرف"}
                 </span>
-
               </button>
-
             </div>
-
           </div>
-
 
           {/* TYPE NAV */}
 
@@ -1916,16 +1630,15 @@ function CardlyPageContent() {
             py-2
             scrollbar-none
           ">
-
             {Object.values(
               categoriesConfig
             ).map((cat: any) => {
-
               const Icon =
                 cat.icon;
 
               const active =
-                activeType === cat.id;
+                activeType ===
+                cat.id;
 
               return (
                 <button
@@ -1953,39 +1666,29 @@ function CardlyPageContent() {
                     }
                   `}
                 >
-                  <Icon className="
-                    w-3.5
-                    h-3.5
-                  " />
+                  <Icon className="w-3.5 h-3.5" />
 
                   {cat.label}
                 </button>
               );
-
             })}
-
           </div>
-
         </div>
-
       </header>
 
-
-      {/* ==================================================
+      {/* =================================================
           MAIN
-      ================================================== */}
+      ================================================= */}
 
       <main className="
-        flex-1
         w-full
         max-w-7xl
         mx-auto
-        px-4
+        px-3
         sm:px-6
-        py-5
+        py-4
+        sm:py-6
       ">
-
-
         {/* TOOLBAR */}
 
         <div className="
@@ -1993,17 +1696,14 @@ function CardlyPageContent() {
           flex-wrap
           items-center
           justify-between
-          gap-3
-          mb-6
+          gap-2
+          sm:gap-3
+          mb-4
+          sm:mb-6
         ">
+          {/* THEME */}
 
-
-          {/* THEME DROPDOWN */}
-
-          <div className="
-            relative
-          ">
-
+          <div className="relative">
             <button
               onClick={() =>
                 setThemeOpen(
@@ -2013,49 +1713,43 @@ function CardlyPageContent() {
               className="
                 flex
                 items-center
-                gap-2
+                gap-1.5
+                sm:gap-2
                 bg-white
                 border
                 border-slate-200
                 hover:border-emerald-300
-                px-3.5
+                px-3
+                sm:px-3.5
                 py-2
                 rounded-xl
-                text-xs
+                text-[10px]
+                sm:text-xs
                 font-bold
                 shadow-sm
-                transition
               "
             >
-
               <Sparkles className="
-                w-4
-                h-4
+                w-3.5
+                h-3.5
+                sm:w-4
+                sm:h-4
                 text-emerald-500
               " />
 
               <span>
-                استایل کارت:
+                استایل:
               </span>
 
-              <span className="
-                text-emerald-600
-              ">
+              <span className="text-emerald-600">
                 {activeTheme.label}
               </span>
 
-              <ChevronDown className="
-                w-4
-                h-4
-                text-slate-400
-              " />
-
+              <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
             </button>
-
 
             {themeOpen && (
               <>
-
                 <div
                   className="
                     fixed
@@ -2063,17 +1757,21 @@ function CardlyPageContent() {
                     z-40
                   "
                   onClick={() =>
-                    setThemeOpen(false)
+                    setThemeOpen(
+                      false
+                    )
                   }
                 />
 
                 <div className="
                   absolute
                   top-full
-                  left-0
+                  right-0
+                  sm:left-0
+                  sm:right-auto
                   mt-2
-                  w-72
-                  max-h-80
+                  w-[280px]
+                  max-h-[320px]
                   overflow-y-auto
                   bg-white
                   border
@@ -2083,30 +1781,29 @@ function CardlyPageContent() {
                   p-2
                   z-50
                 ">
-
                   <div className="
                     grid
                     grid-cols-2
                     gap-1
                   ">
-
                     {themesConfig.map(
                       (theme) => {
-
                         const active =
                           activeThemeId ===
                           theme.id;
 
                         return (
                           <button
-                            key={theme.id}
+                            key={
+                              theme.id
+                            }
                             onClick={() =>
                               handleThemeChange(
                                 theme.id
                               )
                             }
                             className={`
-                              text-left
+                              text-right
                               px-3
                               py-2
                               rounded-xl
@@ -2120,98 +1817,79 @@ function CardlyPageContent() {
                               }
                             `}
                           >
-
                             <div className="
                               flex
                               items-center
                               gap-2
                             ">
+                              <span
+                                className={`
+                                  w-4
+                                  h-4
+                                  rounded-full
+                                  shrink-0
+                                  ${theme.spine}
+                                `}
+                              />
 
-                              <span className="
-                                w-4
-                                h-4
-                                rounded-full
-                                bg-gradient-to-br
-                                from-emerald-400
-                                to-slate-900
-                              " />
-
-                              {theme.label}
-
+                              {
+                                theme.label
+                              }
                             </div>
-
                           </button>
                         );
-
                       }
                     )}
-
                   </div>
-
                 </div>
-
               </>
             )}
-
           </div>
-
 
           {/* ORIENTATION */}
 
           <div className="
             flex
             items-center
-            bg-slate-50
+            bg-slate-100
             border
             border-slate-200
             p-1
             rounded-2xl
           ">
-
-            {/* HORIZONTAL */}
-
             <button
               onClick={() =>
                 changeLayout(
                   "horizontal"
                 )
               }
+              title="افقی"
               className={`
                 flex
                 items-center
                 gap-1.5
-                px-3
+                px-2.5
+                sm:px-3
                 py-2
                 rounded-xl
-                text-xs
+                text-[10px]
+                sm:text-xs
                 font-bold
                 transition
                 ${
                   layout ===
                   "horizontal"
                     ? "bg-emerald-500 text-black shadow-sm"
-                    : "text-slate-500 hover:text-slate-900"
+                    : "text-slate-500"
                 }
               `}
-              title="افقی"
             >
+              <MoveHorizontal className="w-4 h-4" />
 
-              <MoveHorizontal className="
-                w-4
-                h-4
-              " />
-
-              <span className="
-                hidden
-                sm:inline
-              ">
+              <span>
                 افقی
               </span>
-
             </button>
-
-
-            {/* VERTICAL */}
 
             <button
               onClick={() =>
@@ -2219,44 +1897,36 @@ function CardlyPageContent() {
                   "vertical"
                 )
               }
+              title="عمودی"
               className={`
                 flex
                 items-center
                 gap-1.5
-                px-3
+                px-2.5
+                sm:px-3
                 py-2
                 rounded-xl
-                text-xs
+                text-[10px]
+                sm:text-xs
                 font-bold
                 transition
                 ${
                   layout ===
                   "vertical"
                     ? "bg-emerald-500 text-black shadow-sm"
-                    : "text-slate-500 hover:text-slate-900"
+                    : "text-slate-500"
                 }
               `}
-              title="عمودی"
             >
+              <MoveVertical className="w-4 h-4" />
 
-              <MoveVertical className="
-                w-4
-                h-4
-              " />
-
-              <span className="
-                hidden
-                sm:inline
-              ">
+              <span>
                 عمودی
               </span>
-
             </button>
-
           </div>
 
-
-          {/* ROTATE */}
+          {/* FLIP */}
 
           <button
             onClick={() =>
@@ -2273,19 +1943,22 @@ function CardlyPageContent() {
               border
               border-slate-200
               hover:border-emerald-300
-              px-4
+              px-3
+              sm:px-4
               py-2
               rounded-xl
-              text-xs
+              text-[10px]
+              sm:text-xs
               font-bold
               transition
               shadow-sm
             "
           >
-
             <RotateCw className="
-              w-4
-              h-4
+              w-3.5
+              h-3.5
+              sm:w-4
+              sm:h-4
               text-emerald-600
             " />
 
@@ -2294,69 +1967,82 @@ function CardlyPageContent() {
                 ? "نمایش روی کارت"
                 : "چرخاندن کارت"}
             </span>
-
           </button>
-
         </div>
 
-
-        {/* ==================================================
-            CARD
-        ================================================== */}
+        {/* =================================================
+            CARD PREVIEW
+        ================================================= */}
 
         <div className="
+          w-full
           flex
           justify-center
           items-center
-          w-full
           overflow-visible
-          py-6
-          sm:py-10
+          py-3
+          sm:py-8
         ">
-
-          <Dynamic3DTicket
-            cardData={cardData}
-            activeType={activeType}
-            theme={activeTheme}
-            ticketId={id}
-            ticketUrl={ticketUrl}
-            isFlipped={isFlipped}
-            layout={layout}
-            cardCaptureRef={captureRef}
-          />
-
+          <div
+            className={`
+              w-full
+              ${
+                layout ===
+                "vertical"
+                  ? "max-w-[390px]"
+                  : "max-w-[900px]"
+              }
+            `}
+          >
+            <Dynamic3DTicket
+              cardData={cardData}
+              activeType={
+                activeType
+              }
+              theme={activeTheme}
+              ticketId={id}
+              ticketUrl={
+                ticketUrl
+              }
+              isFlipped={
+                isFlipped
+              }
+              layout={layout}
+              frontRef={frontRef}
+              backRef={backRef}
+            />
+          </div>
         </div>
 
-
-        {/* ==================================================
+        {/* =================================================
             QR PANEL
-        ================================================== */}
+        ================================================= */}
 
         <div className="
+          w-full
           max-w-md
           mx-auto
-          mt-6
+          mt-4
+          sm:mt-6
           bg-white
           border
           border-slate-200
           rounded-3xl
-          p-5
+          p-4
+          sm:p-5
           shadow-xl
         ">
-
           <div className="
             flex
             items-center
             justify-between
-            mb-2
+            gap-3
           ">
-
             <div className="
               flex
               items-center
               gap-2
             ">
-
               <div className="
                 w-9
                 h-9
@@ -2374,7 +2060,6 @@ function CardlyPageContent() {
               </div>
 
               <div>
-
                 <div className="
                   text-xs
                   font-black
@@ -2388,46 +2073,21 @@ function CardlyPageContent() {
                 ">
                   استعلام صحت کارت
                 </div>
-
               </div>
-
             </div>
 
-
-            {/* QR DOWNLOAD */}
-
             <button
-              onClick={async () => {
+              onClick={() => {
+                const qrUrl =
+                  `https://api.qrserver.com/v1/create-qr-code/?size=800x800&data=${encodeURIComponent(
+                    ticketUrl
+                  )}`;
 
-                try {
-
-                  const qrUrl =
-                    `https://api.qrserver.com/v1/create-qr-code/?size=800x800&data=${encodeURIComponent(
-                      ticketUrl
-                    )}`;
-
-                  const a =
-                    document.createElement(
-                      "a"
-                    );
-
-                  a.href = qrUrl;
-
-                  a.target = "_blank";
-
-                  a.rel =
-                    "noopener noreferrer";
-
-                  a.click();
-
-                } catch (error) {
-
-                  console.error(
-                    error
-                  );
-
-                }
-
+                window.open(
+                  qrUrl,
+                  "_blank",
+                  "noopener,noreferrer"
+                );
               }}
               className="
                 flex
@@ -2441,28 +2101,19 @@ function CardlyPageContent() {
                 rounded-xl
                 text-[10px]
                 font-black
-                transition
               "
             >
-
-              <Download className="
-                w-3.5
-                h-3.5
-              " />
+              <Download className="w-3.5 h-3.5" />
 
               دانلود QR
-
             </button>
-
           </div>
-
 
           <div className="
             flex
             justify-center
             py-4
           ">
-
             <div className="
               bg-white
               p-3
@@ -2471,24 +2122,20 @@ function CardlyPageContent() {
               border-slate-100
               shadow-lg
             ">
-
               <img
-                src={`https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(
+                src={`https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=${encodeURIComponent(
                   ticketUrl
                 )}`}
                 alt="QR"
                 className="
-                  w-44
-                  h-44
+                  w-40
+                  h-40
                   sm:w-52
                   sm:h-52
                 "
               />
-
             </div>
-
           </div>
-
 
           <div className="
             flex
@@ -2500,9 +2147,9 @@ function CardlyPageContent() {
             rounded-xl
             p-2
           ">
-
             <span className="
-              text-[10px]
+              text-[9px]
+              sm:text-[10px]
               font-mono
               text-slate-500
               truncate
@@ -2522,20 +2169,12 @@ function CardlyPageContent() {
               "
             >
               {copied ? (
-                <Check className="
-                  w-4
-                  h-4
-                " />
+                <Check className="w-4 h-4" />
               ) : (
-                <Copy className="
-                  w-4
-                  h-4
-                " />
+                <Copy className="w-4 h-4" />
               )}
             </button>
-
           </div>
-
 
           <div className="
             flex
@@ -2551,7 +2190,6 @@ function CardlyPageContent() {
             py-2
             rounded-xl
           ">
-
             <ShieldCheck className="
               w-4
               h-4
@@ -2559,34 +2197,28 @@ function CardlyPageContent() {
             " />
 
             اطلاعات کارت با دیتابیس همگام است.
-
           </div>
-
         </div>
-
       </main>
-
     </div>
   );
 }
 
-
-// ======================================================
-// PAGE
-// ======================================================
+/* =========================================================
+   PAGE
+========================================================= */
 
 export default function DynamicCardlyPage() {
-
   return (
     <Suspense
       fallback={
         <div className="
           min-h-screen
-          bg-white
           flex
           items-center
           justify-center
-          text-emerald-600
+          bg-slate-50
+          text-slate-500
           font-bold
         ">
           در حال دریافت کارت...
@@ -2597,4 +2229,3 @@ export default function DynamicCardlyPage() {
     </Suspense>
   );
 }
-
