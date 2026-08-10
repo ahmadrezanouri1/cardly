@@ -60,14 +60,14 @@ export default function SubscriptionStatus({
 
           <div>
             <p className="text-xs text-gray-400">
-              اشتراک Cardly
+              اشتراک Cartly
             </p>
 
             <h3 className="mt-1 font-black">
               {isTrial
                 ? "دوره آزمایشی"
                 : isActive
-                ? "Cardly Pro"
+                ? "Cartly Pro"
                 : "اشتراک منقضی شده"}
             </h3>
           </div>

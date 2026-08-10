@@ -38,7 +38,7 @@ try {
   };
 
   localStorage.setItem(
-    "cardly-settings",
+    "cartly-settings",
     JSON.stringify(settings)
   );
 
@@ -110,7 +110,7 @@ useState(() => {
 try {
 const saved =
 localStorage.getItem(
-"cardly-settings"
+"cartly-settings"
 );
 
   if (!saved) return;
@@ -208,7 +208,7 @@ HEADER
             text-green-600
           "
         >
-          CARDLY
+          Cartly
         </p>
 
         <h1
@@ -324,7 +324,7 @@ HEADER
             font-black
           "
         >
-          تنظیمات Cardly
+          تنظیمات Cartly
         </h2>
 
         <p
@@ -337,7 +337,7 @@ HEADER
           "
         >
           حساب کاربری، اعلان‌ها و
-          تجربه استفاده از Cardly را
+          تجربه استفاده از Cartly را
           مطابق سلیقه خود تنظیم کنید.
         </p>
       </div>
@@ -487,7 +487,7 @@ HEADER
         <SettingHeader
           icon="🔔"
           title="اعلان‌ها"
-          description="کنترل اعلان‌هایی که از Cardly دریافت می‌کنید."
+          description="کنترل اعلان‌هایی که از Cartly دریافت می‌کنید."
         />
       </div>
 
@@ -507,7 +507,7 @@ HEADER
 
       <ToggleRow
         title="پیشنهادها و اخبار"
-        description="دریافت اخبار و پیشنهادهای Cardly"
+        description="دریافت اخبار و پیشنهادهای Cartly"
         checked={marketing}
         onChange={setMarketing}
       />
@@ -532,7 +532,7 @@ HEADER
         <SettingHeader
           icon="🎨"
           title="نمایش"
-          description="ظاهر و نحوه نمایش بخش‌های Cardly."
+          description="ظاهر و نحوه نمایش بخش‌های Cartly."
         />
       </div>
 
@@ -759,7 +759,7 @@ HEADER
         text-gray-400
       "
     >
-      Cardly
+      Cartly
       <span className="mx-2">•</span>
       نسخه 1.0.0
     </div>

@@ -79,7 +79,7 @@ export default function CheckoutPage() {
             </div>
 
             <h1 className="mt-7 text-2xl font-black">
-              شروع اشتراک Cardly
+              شروع اشتراک Cartly
             </h1>
 
             <p className="mt-3 text-sm leading-7 text-gray-400">
@@ -144,7 +144,7 @@ export default function CheckoutPage() {
           >
             <div className="flex items-center justify-between">
               <span className="text-sm font-bold text-gray-400">
-                Cardly Pro
+                Cartly Pro
               </span>
 
               <CreditCard

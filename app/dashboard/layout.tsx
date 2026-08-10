@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ReactNode } from "react";
+import { Logo } from "@/components/Logo";
 
 type MenuItem = {
   title: string;
@@ -24,7 +25,7 @@ const menuItems: MenuItem[] = [
   },
   {
     title: "قالب‌ها",
-    href: "/dashboard/templates",
+    href: "/",
     icon: "✦",
   },
   {
@@ -97,28 +98,11 @@ export default function DashboardLayout({
             href="/dashboard"
             className="flex items-center gap-3"
           >
-            <div
-              className="
-                flex
-                h-11
-                w-11
-                items-center
-                justify-center
-                rounded-2xl
-                bg-green-600
-                text-lg
-                font-bold
-                text-white
-                shadow-lg
-                shadow-green-100
-              "
-            >
-              C
-            </div>
+            <Logo className="h-11 w-11" />
 
             <div>
               <div className="text-lg font-bold text-gray-900">
-                Cardly
+                Cartly
               </div>
 
               <div className="text-xs text-gray-400">
@@ -386,25 +370,10 @@ export default function DashboardLayout({
           href="/dashboard"
           className="flex items-center gap-2"
         >
-          <div
-            className="
-              flex
-              h-9
-              w-9
-              items-center
-              justify-center
-              rounded-xl
-              bg-green-600
-              text-sm
-              font-bold
-              text-white
-            "
-          >
-            C
-          </div>
+          <Logo className="h-9 w-9" />
 
           <span className="font-bold">
-            Cardly
+            Cartly
           </span>
         </Link>
 

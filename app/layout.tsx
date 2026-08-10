@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Cardly | پنل کارت‌های ممبرشیپ",
+  title: "Cartly | پنل کارت‌های ممبرشیپ",
   description: "سرویس ساخت کارت عضویت دیجیتال برای باشگاه‌ها، فروشگاه‌ها و جامعه‌ها",
 };
 

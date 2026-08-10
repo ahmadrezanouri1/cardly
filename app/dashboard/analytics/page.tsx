@@ -189,7 +189,7 @@ export default function AnalyticsPage() {
             </button>
 
             <p className="text-xs font-black tracking-[0.3em] text-green-600">
-              CARDLY ANALYTICS
+              CARTLY ANALYTICS
             </p>
 
             <h1 className="mt-2 text-3xl font-black text-gray-900 sm:text-4xl">
@@ -540,7 +540,7 @@ export default function AnalyticsPage() {
             <div className="relative">
 
               <p className="text-xs font-bold tracking-widest text-white/60">
-                CARDLY INSIGHT
+                CARTLY INSIGHT
               </p>
 
               <h2 className="mt-3 text-2xl font-black">
@@ -548,7 +548,7 @@ export default function AnalyticsPage() {
               </h2>
 
               <p className="mt-3 max-w-2xl text-sm leading-7 text-white/75">
-                کارت‌های دیجیتال Cardly برای اشتراک‌گذاری سریع
+                کارت‌های دیجیتال Cartly برای اشتراک‌گذاری سریع
                 ساخته شده‌اند. لینک عمومی کارت را برای دوستان،
                 مهمان‌ها یا مخاطبان خود ارسال کنید.
               </p>

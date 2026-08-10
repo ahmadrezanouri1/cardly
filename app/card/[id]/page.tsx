@@ -48,6 +48,8 @@ import {
   Clapperboard,
 } from "lucide-react";
 
+import { Logo } from "@/components/Logo";
+
 type LayoutMode = "horizontal" | "vertical";
 
 /* =========================================================
@@ -768,23 +770,7 @@ function Dynamic3DTicket({
               }
             `}
           >
-            <div
-              className="
-                w-7 h-7
-                sm:w-8 sm:h-8
-                rounded-xl
-                bg-emerald-400
-                text-black
-                font-black
-                flex
-                items-center
-                justify-center
-                shadow-lg
-                shrink-0
-              "
-            >
-              C
-            </div>
+            <Logo className="w-7 h-7 sm:w-8 sm:h-8 shrink-0" />
 
             <div
               className={`
@@ -803,7 +789,7 @@ function Dynamic3DTicket({
                 }
               `}
             >
-              CARDLY OFFICIAL PASS
+              CARTLY OFFICIAL PASS
             </div>
 
             <Sparkles className="w-4 h-4 shrink-0" />
@@ -1162,7 +1148,7 @@ function Dynamic3DTicket({
             <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400 shrink-0" />
 
             <span className="font-mono font-bold text-[7px] sm:text-xs tracking-wider">
-              AUTHENTIC DIGITAL CARDLY TICKET
+              AUTHENTIC DIGITAL CARTLY TICKET
             </span>
           </div>
 
@@ -1170,7 +1156,7 @@ function Dynamic3DTicket({
             <Ticket className="w-9 h-9 sm:w-14 sm:h-14 mx-auto" />
 
             <p className="mt-2 text-[6px] sm:text-[9px] font-mono tracking-[.3em]">
-              CARDLY VERIFIED
+              CARTLY VERIFIED
             </p>
           </div>
 
@@ -1204,7 +1190,7 @@ function Dynamic3DTicket({
    MAIN PAGE
 ========================================================= */
 
-function CardlyPageContent() {
+function CartlyPageContent() {
   const params = useParams();
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -1314,7 +1300,7 @@ function CardlyPageContent() {
   const ticketUrl =
     typeof window !== "undefined"
       ? window.location.href
-      : `https://cardly.ir/c/${id}`;
+      : `https://cartly.ir/c/${id}`;
 
   /* =======================================================
      TYPE
@@ -1437,7 +1423,7 @@ function CardlyPageContent() {
 
         await downloadElement(
           frontRef.current,
-          `Cardly-${id}-front.png`
+          `Cartly-${id}-front.png`
         );
 
         await new Promise(
@@ -1450,7 +1436,7 @@ function CardlyPageContent() {
 
         await downloadElement(
           backRef.current,
-          `Cardly-${id}-back.png`
+          `Cartly-${id}-back.png`
         );
       } catch (error) {
         console.error(
@@ -1518,23 +1504,7 @@ function CardlyPageContent() {
               items-center
               gap-2
             ">
-              <div className="
-                w-8
-                h-8
-                sm:w-9
-                sm:h-9
-                bg-emerald-500
-                rounded-xl
-                sm:rounded-2xl
-                flex
-                items-center
-                justify-center
-                font-black
-                text-black
-                shadow-lg
-              ">
-                C
-              </div>
+              <Logo className="w-8 h-8 sm:w-9 sm:h-9" />
 
               <span className="
                 font-black
@@ -1542,7 +1512,7 @@ function CardlyPageContent() {
                 sm:text-xl
                 tracking-wider
               ">
-                CARDLY
+                CARTLY
               </span>
             </div>
 
@@ -2208,7 +2178,7 @@ function CardlyPageContent() {
    PAGE
 ========================================================= */
 
-export default function DynamicCardlyPage() {
+export default function DynamicCartlyPage() {
   return (
     <Suspense
       fallback={
@@ -2225,7 +2195,7 @@ export default function DynamicCardlyPage() {
         </div>
       }
     >
-      <CardlyPageContent />
+      <CartlyPageContent />
     </Suspense>
   );
 }

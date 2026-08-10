@@ -335,7 +335,7 @@ HEADER
             text-green-600
           "
         >
-          CARDLY
+          CARTLY
         </p>
 
         <h1

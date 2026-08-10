@@ -74,7 +74,7 @@ export default function BillingPage() {
             </h1>
 
             <p className="mt-3 max-w-xl text-sm leading-7 text-gray-400">
-              اشتراک Cardly را مدیریت کن، پلن مناسب خودت را انتخاب کن
+              اشتراک Cartly را مدیریت کن، پلن مناسب خودت را انتخاب کن
               و پرداخت‌های قبلی را مشاهده کن.
             </p>
           </div>
@@ -438,7 +438,7 @@ export default function BillingPage() {
 
               <div>
                 <h2 className="font-black text-gray-950">
-                  با Cardly Pro چه چیزهایی داری؟
+                  با Cartly Pro چه چیزهایی داری؟
                 </h2>
 
                 <p className="mt-1 text-xs text-gray-400">
@@ -505,7 +505,7 @@ export default function BillingPage() {
               </h2>
 
               <p className="mt-2 text-sm text-gray-400">
-                فاکتورها و تراکنش‌های حساب Cardly
+                فاکتورها و تراکنش‌های حساب Cartly
               </p>
             </div>
           </div>
@@ -578,7 +578,7 @@ export default function BillingPage() {
 
         <div className="mt-8 flex items-center justify-center gap-2 text-center text-[10px] text-gray-400">
           <BadgeCheck size={13} className="text-green-500" />
-          پرداخت‌ها امن و اطلاعات اشتراک شما در Cardly مدیریت می‌شود.
+          پرداخت‌ها امن و اطلاعات اشتراک شما در Cartly مدیریت می‌شود.
         </div>
       </div>
     </main>

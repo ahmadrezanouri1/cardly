@@ -2,6 +2,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { Logo } from "@/components/Logo";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -106,25 +107,7 @@ export default function LoginPage() {
 
         <div className="mb-8 text-center">
 
-          <div
-            className="
-              mx-auto
-              flex
-              h-16
-              w-16
-              items-center
-              justify-center
-              rounded-[1.4rem]
-              bg-green-600
-              text-2xl
-              font-black
-              text-white
-              shadow-xl
-              shadow-green-100
-            "
-          >
-            C
-          </div>
+          <Logo className="mx-auto h-16 w-16" />
 
           <h1
             className="
@@ -137,7 +120,7 @@ export default function LoginPage() {
           >
             ورود به{" "}
             <span className="text-green-600">
-              Cardly
+              Cartly
             </span>
           </h1>
 
@@ -441,7 +424,7 @@ export default function LoginPage() {
                     ایمیل خود را بررسی کنید و
                     روی لینک ورود کلیک کنید.
                     پس از تأیید، به صورت
-                    خودکار وارد Cardly می‌شوید.
+                    خودکار وارد Cartly می‌شوید.
                   </p>
 
                 </div>
@@ -516,7 +499,7 @@ export default function LoginPage() {
             text-gray-400
           "
         >
-          با ورود به Cardly، قوانین و
+          با ورود به Cartly، قوانین و
           شرایط استفاده را می‌پذیرید.
         </p>
 

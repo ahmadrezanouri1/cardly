@@ -37,6 +37,8 @@ import {
   useState,
 } from "react";
 
+import { Logo } from "@/components/Logo";
+
 /* =========================================================
    REVEAL
 ========================================================= */
@@ -249,7 +251,7 @@ function PhoneMockup() {
             </div>
 
             <p className="mt-6 text-[10px] leading-5 text-white/70">
-              Digital business card created with Cardly.
+              Digital business card created with Cartly.
             </p>
           </div>
 
@@ -287,7 +289,7 @@ function PhoneMockup() {
                   </p>
 
                   <p className="mt-1 text-xs font-bold">
-                    cardly.app/ahmad
+                    cartly.app/ahmad
                   </p>
                 </div>
               </div>
@@ -538,26 +540,13 @@ export default function LandingPage() {
                 rotate: 8,
                 scale: 1.08,
               }}
-              className="
-                flex
-                h-10
-                w-10
-                items-center
-                justify-center
-                rounded-[13px]
-                bg-[#17351C]
-                text-lg
-                font-black
-                text-white
-                shadow-[0_10px_30px_rgba(23,53,28,.18)]
-              "
             >
-              C
+              <Logo className="h-10 w-10" />
             </motion.div>
 
             <div>
               <p className="text-base font-black tracking-[.18em]">
-                CARDLY
+                CARTLY
               </p>
 
               <p className="text-[8px] font-medium text-gray-400">
@@ -896,7 +885,7 @@ export default function LandingPage() {
                 lg:text-base
               "
             >
-              با Cardly کارت ویزیت،
+              با Cartly کارت ویزیت،
               کارت عضویت، دعوت‌نامه و
               کارت‌های دیجیتال حرفه‌ای
               بساز، شخصی‌سازی کن و فقط
@@ -1127,7 +1116,7 @@ export default function LandingPage() {
               </h2>
 
               <p className="mt-5 text-sm leading-8 text-gray-500">
-                Cardly فقط یک صفحه ساده نیست.
+                Cartly فقط یک صفحه ساده نیست.
                 هر کارت می‌تواند یک هویت،
                 یک دعوت، یک عضویت یا یک
                 نقطه شروع برای ارتباط باشد.
@@ -1272,7 +1261,7 @@ export default function LandingPage() {
                 number: "01",
                 icon: Sparkles,
                 title: "یک قالب انتخاب کن",
-                text: "از بین قالب‌های حرفه‌ای Cardly، ظاهر مناسب کارتت را انتخاب کن.",
+                text: "از بین قالب‌های حرفه‌ای Cartly، ظاهر مناسب کارتت را انتخاب کن.",
               },
               {
                 number: "02",
@@ -1561,7 +1550,7 @@ export default function LandingPage() {
 
                   <div className="mt-5 text-center">
                     <p className="text-xs font-black">
-                      CARDLY
+                      CARTLY
                     </p>
 
                     <p className="mt-1 text-[9px] text-gray-400">
@@ -1625,7 +1614,7 @@ export default function LandingPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-[10px] font-black tracking-[.2em] text-[#2E7D32]">
-                    CARDLY PRO
+                    CARTLY PRO
                   </p>
 
                   <h3 className="mt-2 text-xl font-black">
@@ -1661,7 +1650,7 @@ export default function LandingPage() {
 
               <p className="mt-4 text-xs leading-7 text-gray-400">
                 بدون پرداخت هزینه شروع کن و
-                تمام امکانات اصلی Cardly را
+                تمام امکانات اصلی CARTLY را
                 تجربه کن.
               </p>
 
@@ -1783,7 +1772,7 @@ export default function LandingPage() {
 
             <p className="mx-auto mt-5 max-w-xl text-sm leading-8 text-gray-500">
               ساده شروع کن، حرفه‌ای دیده شو.
-              Cardly آماده است تا کارت دیجیتال
+              CARTLY آماده است تا کارت دیجیتال
               بعدی تو را بسازد.
             </p>
 
@@ -1848,30 +1837,15 @@ export default function LandingPage() {
             href="/"
             className="flex items-center gap-3"
           >
-            <div
-              className="
-                flex
-                h-9
-                w-9
-                items-center
-                justify-center
-                rounded-xl
-                bg-[#17351C]
-                text-sm
-                font-black
-                text-white
-              "
-            >
-              C
-            </div>
+            <Logo className="h-9 w-9" />
 
             <span className="text-sm font-black tracking-[.18em]">
-              CARDLY
+              CARTLY
             </span>
           </Link>
 
           <p className="text-[10px] text-gray-400">
-            © 2026 Cardly — تمامی حقوق محفوظ است.
+            © 2026 CARTLY — تمامی حقوق محفوظ است.
           </p>
 
           <div className="flex items-center gap-2 text-[10px] text-gray-400">

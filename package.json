@@ -1,5 +1,5 @@
 {
-  "name": "cardly",
+  "name": "cartly",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -14,6 +14,7 @@
     "downloadjs": "^1.4.7",
     "framer-motion": "^12.43.0",
     "html-to-image": "^1.11.13",
+    "jalaali-js": "^2.0.1",
     "lucide-react": "^1.28.0",
     "next": "16.2.12",
     "qrcode.react": "^4.2.0",

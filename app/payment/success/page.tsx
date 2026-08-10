@@ -23,7 +23,7 @@ export default function PaymentSuccessPage() {
 
           <p className="mx-auto mt-4 max-w-md text-sm leading-8 text-gray-500">
             اشتراک شما با موفقیت فعال شد.
-            حالا می‌توانید از تمام امکانات Cardly استفاده کنید.
+            حالا می‌توانید از تمام امکانات Cartly استفاده کنید.
           </p>
 
           <div className="mt-8 rounded-2xl bg-green-50 p-5 text-right">
@@ -43,7 +43,7 @@ export default function PaymentSuccessPage() {
               </span>
 
               <span className="text-sm font-black text-gray-900">
-                Cardly Pro
+                Cartly Pro
               </span>
             </div>
           </div>

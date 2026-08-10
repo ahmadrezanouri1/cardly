@@ -225,7 +225,7 @@ export default function CardDetailsPage() {
         await navigator.share({
           title:
             card.title ||
-            "Cardly",
+            "Cartly",
 
           text:
             card.description ||
@@ -259,7 +259,7 @@ export default function CardDetailsPage() {
   const downloadQR = () => {
     const canvas =
       document.getElementById(
-        "cardly-qr"
+        "cartly-qr"
       ) as HTMLCanvasElement | null;
 
     if (!canvas) {
@@ -273,7 +273,7 @@ export default function CardDetailsPage() {
     const link =
       document.createElement("a");
 
-    link.download = `cardly-${card?.id}.png`;
+    link.download = `cartly-${card?.id}.png`;
 
     link.href =
       canvas.toDataURL(
@@ -1188,7 +1188,7 @@ export default function CardDetailsPage() {
                       "
                     >
                       <QRCodeCanvas
-                        id="cardly-qr"
+                        id="cartly-qr"
                         value={publicUrl}
                         size={220}
                         level="H"

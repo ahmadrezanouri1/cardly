@@ -135,7 +135,7 @@ export const DigitalCard = forwardRef<HTMLDivElement, DigitalCardProps>(
 
               {/* Header */}
               <div className="flex items-center justify-between border-b border-white/10 pb-4 z-10">
-                <span className="font-black tracking-widest text-xl text-cyan-400">CARDLY</span>
+                <span className="font-black tracking-widest text-xl text-cyan-400">CARTLY</span>
                 <div className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${accentBadge}`}>
                   <Crown size={13} /> {badgeText}
                 </div>

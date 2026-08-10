@@ -340,7 +340,7 @@ export default function ProfilePage() {
   const displayName =
     user.user_metadata?.full_name ||
     user.user_metadata?.name ||
-    "کاربر Cardly";
+    "کاربر Cartly";
 
   const avatarLetter =
     displayName
@@ -399,7 +399,7 @@ export default function ProfilePage() {
               "
               dir="ltr"
             >
-              CARDLY
+              Cartly
             </div>
 
             <h1
@@ -536,7 +536,7 @@ export default function ProfilePage() {
                   text-white/70
                 "
               >
-                حساب کاربری Cardly
+                حساب کاربری Cartly
               </p>
 
               <h2
@@ -974,7 +974,7 @@ export default function ProfilePage() {
                   text-red-500/70
                 "
               >
-                از حساب Cardly خود خارج شوید.
+                از حساب Cartly خود خارج شوید.
               </p>
 
             </div>

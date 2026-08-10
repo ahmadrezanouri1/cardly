@@ -10,10 +10,11 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import PricingCard from "@/components/billing/PricingCard";
+import { Logo } from "@/components/Logo";
 
 const plans = [
   {
-    name: "Cardly Pro",
+    name: "Cartly Pro",
     price: 500000,
     plan: "pro",
     description:
@@ -113,24 +114,10 @@ export default function PlanPage() {
             href="/"
             className="flex items-center gap-3"
           >
-            <div
-              className="
-                flex h-10 w-10
-                items-center justify-center
-                rounded-xl
-                bg-gradient-to-br
-                from-[#66BB6A]
-                to-[#2E7D32]
-                font-black
-                text-white
-                shadow-lg
-              "
-            >
-              C
-            </div>
+            <Logo className="h-10 w-10" />
 
             <span className="font-black tracking-[.2em]">
-              CARDLY
+              CARTLY
             </span>
           </Link>
 
@@ -180,7 +167,7 @@ export default function PlanPage() {
           >
             <Sparkles size={14} />
 
-            Cardly Premium
+            Cartly Premium
           </motion.div>
 
           <motion.h1
@@ -240,7 +227,7 @@ export default function PlanPage() {
               text-gray-400
             "
           >
-            یک ماه کامل Cardly را رایگان امتحان کن.
+            یک ماه کامل Cartly را رایگان امتحان کن.
             اگر راضی بودی، اشتراک خودت را ادامه بده.
           </motion.p>
         </div>
