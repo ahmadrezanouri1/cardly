@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -9,7 +10,6 @@ import {
 
 import {
   useParams,
-  useSearchParams,
   useRouter,
 } from "next/navigation";
 
@@ -35,7 +35,6 @@ import {
   Ticket,
   MoveHorizontal,
   MoveVertical,
-  ChevronDown,
   MapPin,
   CalendarDays,
   Clock3,
@@ -46,15 +45,54 @@ import {
   PartyPopper,
   Gem,
   Clapperboard,
+  Lock,
+  Maximize2,
+  Minimize2,
+  Palette,
+  User,
+  Phone,
+  MessageSquare,
+  Send,
+  Hash,
+  Link2,
 } from "lucide-react";
 
 import { Logo } from "@/components/Logo";
 
 type LayoutMode = "horizontal" | "vertical";
 
-/* =========================================================
-   CATEGORY CONFIG
-========================================================= */
+type CardData = {
+  user_id?: string;
+  type?: string;
+  theme?: string;
+  layout?: LayoutMode;
+
+  title?: string;
+  description?: string;
+  sender_name?: string;
+  receiver_name?: string;
+  message?: string;
+
+  image?: string;
+  background?: string;
+
+  event_date?: string;
+  event_time?: string;
+  location?: string;
+  phone?: string;
+
+  slug?: string;
+  qr_code?: string;
+
+  flight_number?: string;
+  origin?: string;
+  destination?: string;
+  section?: string;
+  gate?: string;
+  seat?: string;
+
+  organizer?: string;
+};
 
 const categoriesConfig: Record<string, any> = {
   flight: {
@@ -113,10 +151,6 @@ const categoriesConfig: Record<string, any> = {
     defaultBadge: "GUEST ENTRY PASS",
   },
 };
-
-/* =========================================================
-   40 THEMES
-========================================================= */
 
 const themesConfig = [
   {
@@ -442,6 +476,118 @@ const themesConfig = [
 ];
 
 /* =========================================================
+   PERSIAN DATE
+========================================================= */
+
+const persianMonths = [
+  "فروردین",
+  "اردیبهشت",
+  "خرداد",
+  "تیر",
+  "مرداد",
+  "شهریور",
+  "مهر",
+  "آبان",
+  "آذر",
+  "دی",
+  "بهمن",
+  "اسفند",
+];
+
+function gregorianToJalali(
+  gy: number,
+  gm: number,
+  gd: number
+) {
+  const gdm = [
+    0,
+    31,
+    59,
+    90,
+    120,
+    151,
+    181,
+    212,
+    243,
+    273,
+    304,
+    334,
+  ];
+
+  let jy: number;
+  let jm: number;
+  let jd: number;
+
+  if (gy > 1600) {
+    jy = 979;
+    gy -= 1600;
+  } else {
+    jy = 0;
+    gy -= 621;
+  }
+
+  const gy2 = gm > 2 ? gy + 1 : gy;
+
+  let days =
+    365 * gy +
+    Math.floor((gy2 + 3) / 4) -
+    Math.floor((gy2 + 99) / 100) +
+    Math.floor((gy2 + 399) / 400) -
+    80 +
+    gd +
+    gdm[gm - 1];
+
+  jy += 33 * Math.floor(days / 12053);
+
+  days %= 12053;
+
+  jy += 4 * Math.floor(days / 1461);
+
+  days %= 1461;
+
+  if (days > 365) {
+    jy += Math.floor((days - 1) / 365);
+    days = (days - 1) % 365;
+  }
+
+  if (days < 186) {
+    jm = 1 + Math.floor(days / 31);
+    jd = 1 + (days % 31);
+  } else {
+    jm = 7 + Math.floor((days - 186) / 30);
+    jd = 1 + ((days - 186) % 30);
+  }
+
+  return {
+    year: jy,
+    month: jm,
+    day: jd,
+  };
+}
+
+function formatPersianDate(dateValue?: string) {
+  if (!dateValue) return "";
+
+  try {
+    const date = new Date(dateValue);
+
+    if (Number.isNaN(date.getTime())) {
+      return dateValue;
+    }
+
+    const jalali = gregorianToJalali(
+      date.getFullYear(),
+      date.getMonth() + 1,
+      date.getDate()
+    );
+
+    return `${jalali.day} ${persianMonths[jalali.month - 1]} ${jalali.year}`;
+  } catch {
+    return dateValue;
+  }
+}
+
+/* =========================================================
    TYPE VISUAL
 ========================================================= */
 
@@ -564,7 +710,7 @@ function TypeVisual({
 }
 
 /* =========================================================
-   PUNCH HOLES
+   REALISTIC PUNCH HOLES
 ========================================================= */
 
 function PunchHoles({
@@ -572,32 +718,54 @@ function PunchHoles({
 }: {
   vertical: boolean;
 }) {
-  const count = vertical ? 12 : 16;
+  const count = vertical ? 11 : 15;
 
   return (
     <div
       className={
         vertical
-          ? "absolute left-0 right-0 top-1/2 -translate-y-1/2 flex justify-between px-2 pointer-events-none z-30"
-          : "absolute top-0 bottom-0 left-1/2 -translate-x-1/2 flex flex-col justify-between py-2 pointer-events-none z-30"
+          ? "absolute left-0 right-0 top-1/2 -translate-y-1/2 flex justify-between px-[1px] pointer-events-none z-30"
+          : "absolute top-0 bottom-0 left-1/2 -translate-x-1/2 flex flex-col justify-between py-[1px] pointer-events-none z-30"
       }
     >
       {Array.from({ length: count }).map((_, index) => (
         <span
           key={index}
           className="
+            relative
             block
-            w-[13px]
-            h-[13px]
-            sm:w-[15px]
-            sm:h-[15px]
+            w-[15px]
+            h-[15px]
+            sm:w-[17px]
+            sm:h-[17px]
             rounded-full
-            bg-transparent
-            border-2
-            border-slate-300/70
-            shadow-[inset_0_0_0_2px_rgba(255,255,255,.75)]
+            bg-slate-300/90
+            border
+            border-slate-400/80
+            shadow-[inset_1px_1px_2px_rgba(0,0,0,.25),inset_-1px_-1px_2px_rgba(255,255,255,.9)]
           "
-        />
+        >
+          <span
+            className="
+              absolute
+              inset-[3px]
+              rounded-full
+              bg-slate-100
+              shadow-[inset_0_1px_2px_rgba(0,0,0,.18)]
+            "
+          />
+
+          <span
+            className="
+              absolute
+              inset-0
+              rounded-full
+              border
+              border-white/70
+              opacity-70
+            "
+          />
+        </span>
       ))}
     </div>
   );
@@ -612,13 +780,20 @@ function InfoItem({
   label,
   value,
   theme,
+  rtl = false,
 }: any) {
+  if (!value) return null;
+
   return (
-    <div className="min-w-0">
+    <div
+      className={`min-w-0 ${
+        rtl ? "text-right" : ""
+      }`}
+    >
       <div
         className={`flex items-center gap-1 text-[7px] sm:text-[8px] font-black tracking-widest uppercase ${theme.accent}`}
       >
-        <span className="[&>svg]:w-3 [&>svg]:h-3">
+        <span className="[&>svg]:w-3 [&>svg]:h-3 shrink-0">
           {icon}
         </span>
 
@@ -628,6 +803,35 @@ function InfoItem({
       <div className="text-[9px] sm:text-[10px] font-black font-mono mt-0.5 truncate">
         {value}
       </div>
+    </div>
+  );
+}
+
+/* =========================================================
+   MESSAGE BOX
+========================================================= */
+
+function MessageBox({
+  message,
+  theme,
+}: {
+  message?: string;
+  theme: any;
+}) {
+  if (!message) return null;
+
+  return (
+    <div className="relative z-10 rounded-xl sm:rounded-2xl border border-current/10 bg-black/[0.025] px-3 py-2">
+      <div
+        className={`flex items-center gap-1.5 text-[7px] sm:text-[8px] font-black tracking-widest uppercase ${theme.accent}`}
+      >
+        <MessageSquare className="w-3 h-3" />
+        MESSAGE
+      </div>
+
+      <p className="mt-1 text-[8px] sm:text-[10px] leading-relaxed font-bold line-clamp-2">
+        {message}
+      </p>
     </div>
   );
 }
@@ -646,7 +850,17 @@ function Dynamic3DTicket({
   layout,
   frontRef,
   backRef,
-}: any) {
+}: {
+  cardData: CardData | null;
+  activeType: string;
+  theme: any;
+  ticketId: string;
+  ticketUrl: string;
+  isFlipped: boolean;
+  layout: LayoutMode;
+  frontRef: React.RefObject<HTMLDivElement | null>;
+  backRef: React.RefObject<HTMLDivElement | null>;
+}) {
   const [transformStyle, setTransformStyle] =
     useState("");
 
@@ -656,8 +870,11 @@ function Dynamic3DTicket({
 
   const CategoryIcon = cat.icon;
 
-  const isVertical =
-    layout === "vertical";
+  const isVertical = layout === "vertical";
+
+  const jalaliDate = formatPersianDate(
+    cardData?.event_date
+  );
 
   const handleMouseMove = (
     e: React.MouseEvent<HTMLDivElement>
@@ -744,8 +961,8 @@ function Dynamic3DTicket({
             overflow-hidden
             [backface-visibility:hidden]
             border
-            border-black/5
-            shadow-[0_25px_70px_rgba(0,0,0,.24)]
+            border-slate-200/80
+            shadow-[0_20px_50px_rgba(0,0,0,.12)]
             flex
             ${
               isVertical
@@ -811,48 +1028,70 @@ function Dynamic3DTicket({
               ${
                 isVertical
                   ? "p-[5%]"
-                  : "p-[4%]"
+                  : "p-[3.7%]"
               }
             `}
           >
-            <TypeVisual
-              activeType={activeType}
-            />
+            <TypeVisual activeType={activeType} />
 
             {/* HEADER */}
 
             <div className="relative z-10 flex justify-between items-start gap-3">
               <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-1.5 text-[7px] sm:text-[9px] font-black uppercase tracking-widest opacity-70">
+
+                {/* TYPE */}
+
+                <div
+                  className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-current/[0.06] border border-current/10 text-[7px] sm:text-[9px] font-black uppercase tracking-widest ${theme.accent}`}
+                >
                   <CategoryIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
 
-                  <span className="truncate">
-                    {cardData?.organizer ||
-                      cat.defaultBadge}
+                  <span>
+                    {cat.label}
                   </span>
                 </div>
 
-                <h1 className="text-[clamp(19px,3.5vw,38px)] leading-none font-black uppercase tracking-tight mt-1 truncate">
+                {/* ORGANIZER */}
+
+                {cardData?.organizer && (
+                  <div className="mt-1 text-[6px] sm:text-[8px] font-bold uppercase tracking-[.18em] opacity-50 truncate">
+                    {cardData.organizer}
+                  </div>
+                )}
+
+                {/* TITLE */}
+
+                <h1 className="text-[clamp(19px,3.5vw,38px)] leading-none font-black tracking-tight mt-1 truncate">
                   {cardData?.title ||
-                    activeType.toUpperCase()}
+                    cat.label}
                 </h1>
 
-                <p
-                  className={`
-                    text-[7px]
-                    sm:text-[10px]
-                    font-mono
-                    font-bold
-                    tracking-widest
-                    uppercase
-                    ${theme.accent}
-                    truncate
-                  `}
-                >
-                  {cardData?.receiver_name
-                    ? `PASS FOR: ${cardData.receiver_name}`
-                    : "VIP ACCESS TICKET"}
-                </p>
+                {/* RECEIVER */}
+
+                {cardData?.receiver_name && (
+                  <p
+                    className={`
+                      text-[7px]
+                      sm:text-[10px]
+                      font-mono
+                      font-bold
+                      tracking-widest
+                      mt-1
+                      ${theme.accent}
+                      truncate
+                    `}
+                  >
+                    برای: {cardData.receiver_name}
+                  </p>
+                )}
+
+                {/* SENDER */}
+
+                {cardData?.sender_name && (
+                  <p className="text-[6px] sm:text-[8px] font-bold opacity-55 mt-0.5 truncate">
+                    از طرف: {cardData.sender_name}
+                  </p>
+                )}
               </div>
 
               <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl border border-current/10 flex items-center justify-center shrink-0 bg-black/[.03]">
@@ -860,7 +1099,15 @@ function Dynamic3DTicket({
               </div>
             </div>
 
-            {/* FLIGHT */}
+            {/* DESCRIPTION */}
+
+            {cardData?.description && (
+              <div className="relative z-10 text-[7px] sm:text-[9px] leading-relaxed opacity-65 font-medium line-clamp-2 max-w-[85%]">
+                {cardData.description}
+              </div>
+            )}
+
+            {/* SPECIAL TYPE CONTENT */}
 
             {activeType === "flight" && (
               <div className="relative z-10 flex items-center justify-center gap-3 sm:gap-5 my-1">
@@ -871,47 +1118,31 @@ function Dynamic3DTicket({
                 <Plane className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600 rotate-90" />
 
                 <span className="font-mono font-black text-sm sm:text-xl">
-                  {cardData?.destination ||
-                    "DXB"}
+                  {cardData?.destination || "DXB"}
                 </span>
               </div>
             )}
-
-            {/* CINEMA */}
 
             {activeType === "cinema" && (
               <div className="relative z-10 flex items-center gap-2 text-[9px] sm:text-xs font-black">
                 <Clapperboard className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-
                 <span>
-                  SCREEN{" "}
-                  {cardData?.section ||
-                    "IMAX 01"}
+                  SCREEN {cardData?.section || "IMAX 01"}
                 </span>
               </div>
             )}
-
-            {/* CONCERT */}
 
             {activeType === "concert" && (
               <div className="relative z-10 flex items-center gap-2 text-[9px] sm:text-xs font-black">
                 <Mic2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-
-                <span>
-                  LIVE PERFORMANCE
-                </span>
+                <span>LIVE PERFORMANCE</span>
               </div>
             )}
-
-            {/* FOOTBALL */}
 
             {activeType === "football" && (
               <div className="relative z-10 flex items-center gap-2 text-[9px] sm:text-xs font-black">
                 <Goal className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-
-                <span>
-                  VIP MATCH ACCESS
-                </span>
+                <span>VIP MATCH ACCESS</span>
               </div>
             )}
 
@@ -933,89 +1164,90 @@ function Dynamic3DTicket({
                 border-y
                 border-current/10
                 py-2
-                sm:py-4
+                sm:py-3
               `}
             >
               <InfoItem
                 icon={<CalendarDays />}
-                label={
-                  activeType === "flight"
-                    ? "DEPARTURE"
-                    : "DATE"
-                }
-                value={
-                  cardData?.event_date ||
-                  "JUN 20, 2026"
-                }
+                label="تاریخ"
+                value={jalaliDate}
                 theme={theme}
               />
 
               <InfoItem
                 icon={<Clock3 />}
-                label={
-                  activeType === "flight"
-                    ? "BOARDING"
-                    : "TIME"
-                }
-                value={
-                  cardData?.event_time ||
-                  "08:30 PM"
-                }
-                theme={theme}
-              />
-
-              <InfoItem
-                icon={<Ticket />}
-                label={
-                  activeType === "flight"
-                    ? "FLIGHT"
-                    : activeType === "cinema"
-                    ? "SCREEN"
-                    : "SECTION"
-                }
-                value={
-                  cardData?.flight_number ||
-                  cardData?.section ||
-                  "A-12"
-                }
+                label="ساعت"
+                value={cardData?.event_time}
                 theme={theme}
               />
 
               <InfoItem
                 icon={<MapPin />}
-                label={
-                  activeType === "flight"
-                    ? "GATE"
-                    : "VENUE"
-                }
-                value={
-                  cardData?.gate ||
-                  cardData?.location ||
-                  "MAIN HALL"
-                }
+                label="مکان"
+                value={cardData?.location}
                 theme={theme}
               />
 
               <InfoItem
-                icon={<Armchair />}
-                label="SEAT"
-                value={
-                  cardData?.seat || "22B"
-                }
+                icon={<User />}
+                label="گیرنده"
+                value={cardData?.receiver_name}
                 theme={theme}
               />
 
               <InfoItem
-                icon={<ShieldCheck />}
-                label="STATUS"
-                value="CONFIRMED"
+                icon={<Send />}
+                label="فرستنده"
+                value={cardData?.sender_name}
                 theme={theme}
               />
+
+              <InfoItem
+                icon={<Phone />}
+                label="تماس"
+                value={cardData?.phone}
+                theme={theme}
+              />
+
+              {cardData?.section && (
+                <InfoItem
+                  icon={<Ticket />}
+                  label="بخش"
+                  value={cardData.section}
+                  theme={theme}
+                />
+              )}
+
+              {cardData?.seat && (
+                <InfoItem
+                  icon={<Armchair />}
+                  label="صندلی"
+                  value={cardData.seat}
+                  theme={theme}
+                />
+              )}
+
+              {cardData?.gate && (
+                <InfoItem
+                  icon={<Hash />}
+                  label="گیت"
+                  value={cardData.gate}
+                  theme={theme}
+                />
+              )}
             </div>
 
-            {/* LOCATION */}
+            {/* MESSAGE */}
 
-            <div className="relative z-10 flex items-center justify-between gap-3">
+            <MessageBox
+              message={cardData?.message}
+              theme={theme}
+            />
+
+            {/* FOOTER */}
+
+            <div className="relative z-10 flex items-end justify-between gap-3">
+
               <div className="min-w-0">
                 <span
                   className={`
@@ -1028,12 +1260,13 @@ function Dynamic3DTicket({
                     ${theme.accent}
                   `}
                 >
-                  LOCATION / VENUE
+                  CARTLY CARD
                 </span>
 
-                <span className="text-[8px] sm:text-[10px] font-black font-mono truncate block">
-                  {cardData?.location ||
-                    "TEHRAN INTERNATIONAL"}
+                <span className="text-[7px] sm:text-[9px] font-black font-mono truncate block">
+                  {cardData?.slug
+                    ? `/${cardData.slug}`
+                    : ticketId}
                 </span>
               </div>
 
@@ -1041,7 +1274,7 @@ function Dynamic3DTicket({
                 <div className="w-16 sm:w-28 h-3 sm:h-5 bg-[repeating-linear-gradient(90deg,currentColor,currentColor_2px,transparent_2px,transparent_4px)] opacity-60" />
 
                 <span className="text-[5px] sm:text-[7px] font-mono tracking-widest block text-right">
-                  839201938201
+                  {ticketId}
                 </span>
               </div>
             </div>
@@ -1061,9 +1294,7 @@ function Dynamic3DTicket({
               }
             `}
           >
-            <PunchHoles
-              vertical={isVertical}
-            />
+            <PunchHoles vertical={isVertical} />
           </div>
 
           {/* QR STUB */}
@@ -1095,9 +1326,12 @@ function Dynamic3DTicket({
 
             <div className="bg-white p-1.5 sm:p-2 rounded-xl sm:rounded-2xl shadow-xl shrink-0">
               <img
-                src={`https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(
-                  ticketUrl
-                )}`}
+                src={
+                  cardData?.qr_code ||
+                  `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(
+                    ticketUrl
+                  )}`
+                }
                 alt="QR"
                 className="
                   w-[65px]
@@ -1106,6 +1340,7 @@ function Dynamic3DTicket({
                   sm:h-[100px]
                   md:w-[115px]
                   md:h-[115px]
+                  object-contain
                 "
               />
             </div>
@@ -1148,7 +1383,7 @@ function Dynamic3DTicket({
             <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400 shrink-0" />
 
             <span className="font-mono font-bold text-[7px] sm:text-xs tracking-wider">
-              AUTHENTIC DIGITAL CARTLY TICKET
+              AUTHENTIC DIGITAL CARTLY CARD
             </span>
           </div>
 
@@ -1162,24 +1397,40 @@ function Dynamic3DTicket({
 
           <div className="bg-white p-2 sm:p-4 rounded-2xl sm:rounded-3xl shadow-2xl">
             <img
-              src={`https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=${encodeURIComponent(
-                ticketUrl
-              )}`}
+              src={
+                cardData?.qr_code ||
+                `https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=${encodeURIComponent(
+                  ticketUrl
+                )}`
+              }
               alt="Back QR"
               className="
                 w-[120px]
                 h-[120px]
                 sm:w-[180px]
                 sm:h-[180px]
-                md:w-[220px]
-                md:h-[220px]
+                object-contain
               "
             />
           </div>
 
-          <span className="text-[7px] sm:text-[9px] font-mono text-slate-400">
-            ID: {ticketId}
-          </span>
+          <div className="text-center">
+            <p className="text-[8px] sm:text-xs font-mono text-slate-400">
+              PASS ID: {ticketId}
+            </p>
+
+            {cardData?.slug && (
+              <p className="mt-1 text-[7px] sm:text-[9px] text-slate-500 font-mono">
+                SLUG: {cardData.slug}
+              </p>
+            )}
+
+            {cardData?.user_id && (
+              <p className="mt-1 text-[6px] sm:text-[8px] text-slate-600 font-mono">
+                USER: {cardData.user_id}
+              </p>
+            )}
+          </div>
         </div>
       </div>
     </div>
@@ -1190,35 +1441,27 @@ function Dynamic3DTicket({
    MAIN PAGE
 ========================================================= */
 
-function CartlyPageContent() {
+function TicketPageContent() {
   const params = useParams();
-  const searchParams = useSearchParams();
   const router = useRouter();
 
-  const id =
-    (params?.id as string) ||
-    "CRD-9021";
+  const ticketId =
+    (params?.id as string) || "PASS-88402";
 
   const frontRef =
-    useRef<HTMLDivElement | null>(null);
+    useRef<HTMLDivElement>(null);
 
   const backRef =
-    useRef<HTMLDivElement | null>(null);
+    useRef<HTMLDivElement>(null);
 
   const [cardData, setCardData] =
-    useState<any>(null);
+    useState<CardData | null>(null);
 
   const [activeType, setActiveType] =
-    useState(
-      searchParams?.get("type") ||
-        "concert"
-    );
+    useState<string>("concert");
 
-  const [activeThemeId, setActiveThemeId] =
-    useState(
-      searchParams?.get("theme") ||
-        "emerald"
-    );
+  const [selectedThemeId, setSelectedThemeId] =
+    useState<string>("emerald");
 
   const [layout, setLayout] =
     useState<LayoutMode>("horizontal");
@@ -1229,132 +1472,169 @@ function CartlyPageContent() {
   const [copied, setCopied] =
     useState(false);
 
-  const [downloading, setDownloading] =
+  const [loading, setLoading] =
+    useState(true);
+
+  const [saving, setSaving] =
     useState(false);
 
-  const [themeOpen, setThemeOpen] =
+  const [fullCardMode, setFullCardMode] =
     useState(false);
 
-  /* =======================================================
+  const ticketUrl =
+    typeof window !== "undefined"
+      ? window.location.href
+      : "";
+
+  const qrApiUrl =
+    `https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=${encodeURIComponent(
+      ticketUrl
+    )}`;
+
+  /* =====================================================
      FETCH CARD
-  ======================================================= */
+  ===================================================== */
 
   useEffect(() => {
     async function fetchCard() {
       try {
+        setLoading(true);
+
         const res = await fetch(
-          `/api/card?id=${encodeURIComponent(
-            id
-          )}`,
+          `/api/cards/${ticketId}`,
           {
             cache: "no-store",
           }
         );
 
-        if (!res.ok) return;
+        if (!res.ok) {
+          throw new Error(
+            "Failed to fetch card"
+          );
+        }
 
-        const json =
+        const data: CardData =
           await res.json();
 
-        const fetchedData =
-          Array.isArray(json.data)
-            ? json.data[0]
-            : json.data || json;
+        setCardData(data);
 
-        if (fetchedData) {
-          setCardData(
-            fetchedData
-          );
+        /*
+          TYPE فقط از API خوانده می‌شود.
+          کاربر هیچ دسترسی برای تغییر آن ندارد.
+        */
 
-          if (
-            fetchedData.type &&
-            categoriesConfig[
-              fetchedData.type
-            ]
-          ) {
-            setActiveType(
-              fetchedData.type
-            );
-          }
+        if (data.type) {
+          setActiveType(data.type);
+        }
+
+        if (data.theme) {
+          setSelectedThemeId(data.theme);
+        }
+
+        if (data.layout) {
+          setLayout(data.layout);
         }
       } catch (error) {
-        console.error(error);
+        console.error(
+          "Error fetching card:",
+          error
+        );
+      } finally {
+        setLoading(false);
       }
     }
 
-    fetchCard();
-  }, [id]);
+    if (ticketId) {
+      fetchCard();
+    }
+  }, [ticketId]);
 
-  /* =======================================================
-     CONFIG
-  ======================================================= */
+  /* =====================================================
+     CURRENT THEME
+  ===================================================== */
 
-  const activeTheme =
+  const currentTheme =
     themesConfig.find(
       (theme) =>
-        theme.id ===
-        activeThemeId
-    ) ||
-    themesConfig[0];
+        theme.id === selectedThemeId
+    ) || themesConfig[0];
 
-  const ticketUrl =
-    typeof window !== "undefined"
-      ? window.location.href
-      : `https://cartly.ir/c/${id}`;
+  /* =====================================================
+     UPDATE THEME / LAYOUT
+  ===================================================== */
 
-  /* =======================================================
-     TYPE
-  ======================================================= */
-
-  const handleTypeChange = (
-    typeId: string
+  const updateCardSettings = async (
+    newTheme: string,
+    newLayout: LayoutMode
   ) => {
-    setActiveType(typeId);
-    setIsFlipped(false);
+    try {
+      setSaving(true);
 
-    const p =
-      new URLSearchParams(
-        window.location.search
+      const res = await fetch(
+        `/api/cards/${ticketId}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type":
+              "application/json",
+          },
+          body: JSON.stringify({
+            theme: newTheme,
+            layout: newLayout,
+          }),
+        }
       );
 
-    p.set("type", typeId);
-
-    router.push(
-      `?${p.toString()}`,
-      {
-        scroll: false,
+      if (!res.ok) {
+        throw new Error(
+          "Failed to update card"
+        );
       }
-    );
-  };
 
-  /* =======================================================
-     THEME
-  ======================================================= */
+      setCardData((prev) =>
+        prev
+          ? {
+              ...prev,
+              theme: newTheme,
+              layout: newLayout,
+            }
+          : prev
+      );
+    } catch (error) {
+      console.error(
+        "Error updating card:",
+        error
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
 
   const handleThemeChange = (
     themeId: string
   ) => {
-    setActiveThemeId(themeId);
-    setThemeOpen(false);
+    setSelectedThemeId(themeId);
 
-    const p =
-      new URLSearchParams(
-        window.location.search
-      );
-
-    p.set("theme", themeId);
-
-    router.push(
-      `?${p.toString()}`,
-      {
-        scroll: false,
-      }
+    updateCardSettings(
+      themeId,
+      layout
     );
   };
 
-  /* =======================================================
+  const handleLayoutChange = (
+    newLayout: LayoutMode
+  ) => {
+    setLayout(newLayout);
+
+    updateCardSettings(
+      selectedThemeId,
+      newLayout
+    );
+  };
+
+  /* =====================================================
      COPY
-  ======================================================= */
+  ===================================================== */
 
   const handleCopy = async () => {
     try {
@@ -1369,530 +1649,197 @@ function CartlyPageContent() {
         2000
       );
     } catch (error) {
-      console.error(error);
+      console.error(
+        "Copy failed",
+        error
+      );
     }
   };
 
-  /* =======================================================
-     DOWNLOAD ELEMENT
-  ======================================================= */
+  /* =====================================================
+     DOWNLOAD CARD
+  ===================================================== */
 
-  const downloadElement = async (
-    element: HTMLElement,
-    filename: string
-  ) => {
-    const dataUrl =
-      await toPng(element, {
-        pixelRatio: 3,
-        cacheBust: true,
-        backgroundColor:
-          "transparent",
-        skipFonts: false,
-      });
-
-    const a =
-      document.createElement("a");
-
-    a.download = filename;
-    a.href = dataUrl;
-    a.click();
-  };
-
-  /* =======================================================
-     DOWNLOAD BOTH
-  ======================================================= */
-
-  const downloadBothSides =
+  const handleDownloadTicket =
     async () => {
-      if (
-        !frontRef.current ||
-        !backRef.current
-      ) {
-        return;
-      }
+      const targetRef =
+        isFlipped
+          ? backRef
+          : frontRef;
+
+      if (!targetRef.current) return;
 
       try {
-        setDownloading(true);
+        const dataUrl =
+          await toPng(
+            targetRef.current,
+            {
+              cacheBust: true,
+              pixelRatio: 2,
+            }
+          );
 
-        /*
-         * IMPORTANT:
-         * We capture refs directly.
-         * Therefore downloading both sides
-         * no longer depends on flip state.
-         */
+        const link =
+          document.createElement(
+            "a"
+          );
 
-        await downloadElement(
-          frontRef.current,
-          `Cartly-${id}-front.png`
-        );
+        link.download =
+          `cartly-card-${ticketId}.png`;
 
-        await new Promise(
-          (resolve) =>
-            setTimeout(
-              resolve,
-              250
-            )
-        );
+        link.href = dataUrl;
 
-        await downloadElement(
-          backRef.current,
-          `Cartly-${id}-back.png`
-        );
-      } catch (error) {
+        link.click();
+      } catch (err) {
         console.error(
-          "Download error:",
-          error
+          "Failed to download image",
+          err
         );
-      } finally {
-        setDownloading(false);
       }
     };
 
-  /* =======================================================
-     LAYOUT
-  ======================================================= */
+  /* =====================================================
+     DOWNLOAD QR
+  ===================================================== */
 
-  const changeLayout = (
-    mode: LayoutMode
-  ) => {
-    setLayout(mode);
-    setIsFlipped(false);
-  };
+  const handleDownloadQrOnly =
+    async () => {
+      try {
+        const response =
+          await fetch(qrApiUrl);
 
-  /* =======================================================
-     RENDER
-  ======================================================= */
+        const blob =
+          await response.blob();
+
+        const url =
+          window.URL.createObjectURL(
+            blob
+          );
+
+        const link =
+          document.createElement(
+            "a"
+          );
+
+        link.href = url;
+
+        link.download =
+          `cartly-qr-${ticketId}.png`;
+
+        document.body.appendChild(
+          link
+        );
+
+        link.click();
+
+        document.body.removeChild(
+          link
+        );
+
+        window.URL.revokeObjectURL(
+          url
+        );
+      } catch (error) {
+        console.error(
+          "Failed to download QR code",
+          error
+        );
+      }
+    };
+
+  /* =====================================================
+     LOADING
+  ===================================================== */
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-emerald-50/40 to-slate-100 text-slate-800 flex items-center justify-center font-mono text-sm">
+        در حال دریافت اطلاعات کارت...
+      </div>
+    );
+  }
+
+  /* =====================================================
+     CATEGORY ICON
+  ===================================================== */
+
+  const ActiveCategoryIcon =
+    categoriesConfig[activeType]
+      ?.icon ||
+    categoriesConfig.concert.icon;
+
+  const categoryLabel =
+    categoriesConfig[activeType]
+      ?.label ||
+    activeType;
 
   return (
-    <div
-      dir="rtl"
-      className="
-        min-h-screen
-        bg-slate-50
-        text-slate-900
-        overflow-x-hidden
-      "
-    >
+    <div className="min-h-screen bg-white flex flex-col justify-between p-4 sm:p-8 font-sans selection:bg-emerald-500 selection:text-white">
+
       {/* =================================================
           HEADER
       ================================================= */}
 
-      <header className="
-        border-b
-        border-emerald-100
-        bg-white/95
-        backdrop-blur-xl
-        sticky
-        top-0
-        z-50
-      ">
-        <div className="
-          max-w-7xl
-          mx-auto
-          px-3
-          sm:px-6
-          py-3
-        ">
-          <div className="
-            flex
-            items-center
-            justify-between
-            gap-3
-          ">
-            <div className="
-              flex
-              items-center
-              gap-2
-            ">
-              <Logo className="w-8 h-8 sm:w-9 sm:h-9" />
+      <div className="max-w-7xl mx-auto w-full flex flex-wrap items-center justify-between gap-4 mb-6 bg-white/80 p-4 rounded-2xl border border-slate-200/80 shadow-sm backdrop-blur-md">
 
-              <span className="
-                font-black
-                text-lg
-                sm:text-xl
-                tracking-wider
-              ">
-                CARTLY
-              </span>
-            </div>
+        {/* TYPE - READ ONLY */}
 
-            <div className="
-              flex
-              items-center
-              gap-1.5
-              sm:gap-2
-            ">
-              <button
-                onClick={handleCopy}
-                className="
-                  flex
-                  items-center
-                  gap-1.5
-                  bg-slate-50
-                  hover:bg-emerald-50
-                  border
-                  border-slate-200
-                  px-2.5
-                  sm:px-3
-                  py-2
-                  rounded-xl
-                  text-xs
-                  font-bold
-                  transition
-                "
-              >
-                {copied ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-600" />
-                ) : (
-                  <Share2 className="w-3.5 h-3.5" />
-                )}
+        <div className="flex items-center gap-2">
 
-                <span className="hidden sm:block">
-                  {copied
-                    ? "کپی شد"
-                    : "اشتراک‌گذاری"}
-                </span>
-              </button>
+          <span className="text-xs font-mono text-slate-500">
+            نوع کارت:
+          </span>
 
-              <button
-                onClick={
-                  downloadBothSides
-                }
-                disabled={
-                  downloading
-                }
-                className="
-                  flex
-                  items-center
-                  gap-1.5
-                  bg-emerald-500
-                  hover:bg-emerald-400
-                  text-black
-                  px-3
-                  sm:px-3.5
-                  py-2
-                  rounded-xl
-                  text-xs
-                  font-black
-                  transition
-                  shadow-lg
-                  disabled:opacity-50
-                "
-              >
-                <Download className="w-3.5 h-3.5" />
+          <div className="flex items-center gap-2 bg-slate-100 text-emerald-800 px-3 py-1.5 rounded-xl border border-slate-200 select-none cursor-not-allowed">
 
-                <span className="hidden sm:block">
-                  {downloading
-                    ? "در حال دریافت..."
-                    : "دانلود دو طرف"}
-                </span>
-              </button>
-            </div>
-          </div>
+            <ActiveCategoryIcon className="w-4 h-4 text-emerald-600" />
 
-          {/* TYPE NAV */}
+            <span className="text-xs font-bold">
+              {categoryLabel}
+            </span>
 
-          <div className="
-            flex
-            items-center
-            gap-1.5
-            overflow-x-auto
-            py-2
-            scrollbar-none
-          ">
-            {Object.values(
-              categoriesConfig
-            ).map((cat: any) => {
-              const Icon =
-                cat.icon;
-
-              const active =
-                activeType ===
-                cat.id;
-
-              return (
-                <button
-                  key={cat.id}
-                  onClick={() =>
-                    handleTypeChange(
-                      cat.id
-                    )
-                  }
-                  className={`
-                    flex
-                    items-center
-                    gap-1.5
-                    px-3
-                    py-1.5
-                    rounded-full
-                    text-xs
-                    font-bold
-                    shrink-0
-                    transition
-                    ${
-                      active
-                        ? "bg-emerald-500 text-black shadow-md"
-                        : "bg-slate-50 text-slate-600 hover:bg-emerald-50"
-                    }
-                  `}
-                >
-                  <Icon className="w-3.5 h-3.5" />
-
-                  {cat.label}
-                </button>
-              );
-            })}
+            <Lock className="w-3 h-3 text-slate-400 mr-1" />
           </div>
         </div>
-      </header>
 
-      {/* =================================================
-          MAIN
-      ================================================= */}
+        {/* CONTROLS */}
 
-      <main className="
-        w-full
-        max-w-7xl
-        mx-auto
-        px-3
-        sm:px-6
-        py-4
-        sm:py-6
-      ">
-        {/* TOOLBAR */}
+        <div className="flex flex-wrap items-center gap-2">
 
-        <div className="
-          flex
-          flex-wrap
-          items-center
-          justify-between
-          gap-2
-          sm:gap-3
-          mb-4
-          sm:mb-6
-        ">
-          {/* THEME */}
+          {/* LAYOUT */}
 
-          <div className="relative">
+          <div className="flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+
             <button
               onClick={() =>
-                setThemeOpen(
-                  !themeOpen
-                )
-              }
-              className="
-                flex
-                items-center
-                gap-1.5
-                sm:gap-2
-                bg-white
-                border
-                border-slate-200
-                hover:border-emerald-300
-                px-3
-                sm:px-3.5
-                py-2
-                rounded-xl
-                text-[10px]
-                sm:text-xs
-                font-bold
-                shadow-sm
-              "
-            >
-              <Sparkles className="
-                w-3.5
-                h-3.5
-                sm:w-4
-                sm:h-4
-                text-emerald-500
-              " />
-
-              <span>
-                استایل:
-              </span>
-
-              <span className="text-emerald-600">
-                {activeTheme.label}
-              </span>
-
-              <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
-            </button>
-
-            {themeOpen && (
-              <>
-                <div
-                  className="
-                    fixed
-                    inset-0
-                    z-40
-                  "
-                  onClick={() =>
-                    setThemeOpen(
-                      false
-                    )
-                  }
-                />
-
-                <div className="
-                  absolute
-                  top-full
-                  right-0
-                  sm:left-0
-                  sm:right-auto
-                  mt-2
-                  w-[280px]
-                  max-h-[320px]
-                  overflow-y-auto
-                  bg-white
-                  border
-                  border-slate-200
-                  rounded-2xl
-                  shadow-2xl
-                  p-2
-                  z-50
-                ">
-                  <div className="
-                    grid
-                    grid-cols-2
-                    gap-1
-                  ">
-                    {themesConfig.map(
-                      (theme) => {
-                        const active =
-                          activeThemeId ===
-                          theme.id;
-
-                        return (
-                          <button
-                            key={
-                              theme.id
-                            }
-                            onClick={() =>
-                              handleThemeChange(
-                                theme.id
-                              )
-                            }
-                            className={`
-                              text-right
-                              px-3
-                              py-2
-                              rounded-xl
-                              text-xs
-                              font-bold
-                              transition
-                              ${
-                                active
-                                  ? "bg-emerald-50 text-emerald-700"
-                                  : "hover:bg-slate-50 text-slate-700"
-                              }
-                            `}
-                          >
-                            <div className="
-                              flex
-                              items-center
-                              gap-2
-                            ">
-                              <span
-                                className={`
-                                  w-4
-                                  h-4
-                                  rounded-full
-                                  shrink-0
-                                  ${theme.spine}
-                                `}
-                              />
-
-                              {
-                                theme.label
-                              }
-                            </div>
-                          </button>
-                        );
-                      }
-                    )}
-                  </div>
-                </div>
-              </>
-            )}
-          </div>
-
-          {/* ORIENTATION */}
-
-          <div className="
-            flex
-            items-center
-            bg-slate-100
-            border
-            border-slate-200
-            p-1
-            rounded-2xl
-          ">
-            <button
-              onClick={() =>
-                changeLayout(
+                handleLayoutChange(
                   "horizontal"
                 )
               }
-              title="افقی"
-              className={`
-                flex
-                items-center
-                gap-1.5
-                px-2.5
-                sm:px-3
-                py-2
-                rounded-xl
-                text-[10px]
-                sm:text-xs
-                font-bold
-                transition
-                ${
-                  layout ===
-                  "horizontal"
-                    ? "bg-emerald-500 text-black shadow-sm"
-                    : "text-slate-500"
-                }
-              `}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                layout === "horizontal"
+                  ? "bg-white text-emerald-700 shadow-sm border border-slate-200"
+                  : "text-slate-500 hover:text-slate-800"
+              }`}
             >
-              <MoveHorizontal className="w-4 h-4" />
-
-              <span>
-                افقی
-              </span>
+              <MoveHorizontal className="w-3.5 h-3.5" />
+              افقی
             </button>
 
             <button
               onClick={() =>
-                changeLayout(
+                handleLayoutChange(
                   "vertical"
                 )
               }
-              title="عمودی"
-              className={`
-                flex
-                items-center
-                gap-1.5
-                px-2.5
-                sm:px-3
-                py-2
-                rounded-xl
-                text-[10px]
-                sm:text-xs
-                font-bold
-                transition
-                ${
-                  layout ===
-                  "vertical"
-                    ? "bg-emerald-500 text-black shadow-sm"
-                    : "text-slate-500"
-                }
-              `}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                layout === "vertical"
+                  ? "bg-white text-emerald-700 shadow-sm border border-slate-200"
+                  : "text-slate-500 hover:text-slate-800"
+              }`}
             >
-              <MoveVertical className="w-4 h-4" />
-
-              <span>
-                عمودی
-              </span>
+              <MoveVertical className="w-3.5 h-3.5" />
+              عمودی
             </button>
           </div>
 
@@ -1904,272 +1851,197 @@ function CartlyPageContent() {
                 !isFlipped
               )
             }
-            className="
-              flex
-              items-center
-              gap-2
-              bg-white
-              hover:bg-emerald-50
-              border
-              border-slate-200
-              hover:border-emerald-300
-              px-3
-              sm:px-4
-              py-2
-              rounded-xl
-              text-[10px]
-              sm:text-xs
-              font-bold
-              transition
-              shadow-sm
-            "
+            className="flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-700 px-3 py-2 rounded-xl text-xs font-bold transition-all border border-slate-200 shadow-sm"
           >
-            <RotateCw className="
-              w-3.5
-              h-3.5
-              sm:w-4
-              sm:h-4
-              text-emerald-600
-            " />
+            <RotateCw className="w-3.5 h-3.5 text-slate-500" />
+            چرخش کارت
+          </button>
 
-            <span>
-              {isFlipped
-                ? "نمایش روی کارت"
-                : "چرخاندن کارت"}
-            </span>
+          {/* DOWNLOAD */}
+
+          <button
+            onClick={
+              handleDownloadTicket
+            }
+            className="flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-700 px-3 py-2 rounded-xl text-xs font-bold transition-all border border-slate-200 shadow-sm"
+          >
+            <Download className="w-3.5 h-3.5 text-slate-500" />
+            دانلود عکس کارت
+          </button>
+
+          {/* FULL MODE */}
+
+          <button
+            onClick={() =>
+              setFullCardMode(
+                !fullCardMode
+              )
+            }
+            className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all border shadow-sm ${
+              fullCardMode
+                ? "bg-slate-900 text-white border-slate-900"
+                : "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100"
+            }`}
+          >
+            {fullCardMode ? (
+              <>
+                <Minimize2 className="w-3.5 h-3.5" />
+                خروج از حالت تمام‌کارت
+              </>
+            ) : (
+              <>
+                <Maximize2 className="w-3.5 h-3.5" />
+                حالت تمام‌کارت
+              </>
+            )}
           </button>
         </div>
+      </div>
 
-        {/* =================================================
-            CARD PREVIEW
-        ================================================= */}
+      {/* =================================================
+          MAIN
+      ================================================= */}
 
-        <div className="
-          w-full
-          flex
-          justify-center
-          items-center
-          overflow-visible
-          py-3
-          sm:py-8
-        ">
-          <div
-            className={`
-              w-full
-              ${
-                layout ===
-                "vertical"
-                  ? "max-w-[390px]"
-                  : "max-w-[900px]"
-              }
-            `}
-          >
-            <Dynamic3DTicket
-              cardData={cardData}
-              activeType={
-                activeType
-              }
-              theme={activeTheme}
-              ticketId={id}
-              ticketUrl={
-                ticketUrl
-              }
-              isFlipped={
-                isFlipped
-              }
-              layout={layout}
-              frontRef={frontRef}
-              backRef={backRef}
-            />
-          </div>
+      <div className="max-w-7xl mx-auto w-full flex-1 flex flex-col md:flex-row items-center justify-center gap-8 my-auto py-4">
+
+        {/* CARD */}
+
+        <div className="flex-1 w-full flex items-center justify-center p-2">
+
+          <Dynamic3DTicket
+            cardData={cardData}
+            activeType={activeType}
+            theme={currentTheme}
+            ticketId={ticketId}
+            ticketUrl={ticketUrl}
+            isFlipped={isFlipped}
+            layout={layout}
+            frontRef={frontRef}
+            backRef={backRef}
+          />
+
         </div>
 
-        {/* =================================================
-            QR PANEL
-        ================================================= */}
+        {/* SIDE PANEL */}
 
-        <div className="
-          w-full
-          max-w-md
-          mx-auto
-          mt-4
-          sm:mt-6
-          bg-white
-          border
-          border-slate-200
-          rounded-3xl
-          p-4
-          sm:p-5
-          shadow-xl
-        ">
-          <div className="
-            flex
-            items-center
-            justify-between
-            gap-3
-          ">
-            <div className="
-              flex
-              items-center
-              gap-2
-            ">
-              <div className="
-                w-9
-                h-9
-                rounded-xl
-                bg-emerald-50
-                flex
-                items-center
-                justify-center
-              ">
-                <QrCode className="
-                  w-5
-                  h-5
-                  text-emerald-600
-                " />
-              </div>
+        {!fullCardMode && (
+          <div className="w-full md:w-80 shrink-0 bg-white/90 border border-slate-200/80 rounded-3xl p-6 shadow-xl shadow-slate-200/50 backdrop-blur-md flex flex-col items-center text-center gap-5">
 
-              <div>
-                <div className="
-                  text-xs
-                  font-black
-                ">
-                  SCAN & VERIFY
-                </div>
+            <div className="flex items-center gap-2 text-slate-700">
 
-                <div className="
-                  text-[10px]
-                  text-slate-400
-                ">
-                  استعلام صحت کارت
-                </div>
-              </div>
+              <QrCode className="w-5 h-5 text-emerald-600" />
+
+              <h3 className="font-bold text-sm">
+                اسکن و اعتبارسنجی
+              </h3>
+
             </div>
 
-            <button
-              onClick={() => {
-                const qrUrl =
-                  `https://api.qrserver.com/v1/create-qr-code/?size=800x800&data=${encodeURIComponent(
-                    ticketUrl
-                  )}`;
+            <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 shadow-inner">
 
-                window.open(
-                  qrUrl,
-                  "_blank",
-                  "noopener,noreferrer"
-                );
-              }}
-              className="
-                flex
-                items-center
-                gap-1.5
-                bg-emerald-500
-                hover:bg-emerald-400
-                text-black
-                px-3
-                py-2
-                rounded-xl
-                text-[10px]
-                font-black
-              "
-            >
-              <Download className="w-3.5 h-3.5" />
-
-              دانلود QR
-            </button>
-          </div>
-
-          <div className="
-            flex
-            justify-center
-            py-4
-          ">
-            <div className="
-              bg-white
-              p-3
-              rounded-2xl
-              border
-              border-slate-100
-              shadow-lg
-            ">
               <img
-                src={`https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=${encodeURIComponent(
-                  ticketUrl
-                )}`}
-                alt="QR"
-                className="
-                  w-40
-                  h-40
-                  sm:w-52
-                  sm:h-52
-                "
+                src={
+                  cardData?.qr_code ||
+                  qrApiUrl
+                }
+                alt="QR Code Ticket"
+                className="w-44 h-44 rounded-lg object-contain mx-auto"
               />
+
+              <span className="text-[10px] font-mono font-bold text-slate-400 mt-2 block tracking-wider">
+                ID: {ticketId}
+              </span>
+            </div>
+
+            <div className="w-full flex flex-col gap-2.5">
+
+              <button
+                onClick={
+                  handleDownloadQrOnly
+                }
+                className="w-full flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 px-4 rounded-xl text-xs font-bold transition-all border border-slate-200"
+              >
+                <Download className="w-4 h-4 text-slate-600" />
+                دانلود کیوارکد
+              </button>
+
+              <button
+                onClick={handleCopy}
+                className="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 px-4 rounded-xl text-xs font-bold transition-all shadow-md shadow-emerald-600/20"
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-4 h-4" />
+                    لینک کپی شد
+                  </>
+                ) : (
+                  <>
+                    <Share2 className="w-4 h-4" />
+                    اشتراک‌گذاری کارت
+                  </>
+                )}
+              </button>
             </div>
           </div>
+        )}
+      </div>
 
-          <div className="
-            flex
-            items-center
-            gap-2
-            bg-slate-50
-            border
-            border-slate-100
-            rounded-xl
-            p-2
-          ">
-            <span className="
-              text-[9px]
-              sm:text-[10px]
-              font-mono
-              text-slate-500
-              truncate
-              flex-1
-              dir-ltr
-            ">
-              {ticketUrl}
-            </span>
+      {/* =================================================
+          THEME PICKER
+      ================================================= */}
 
-            <button
-              onClick={handleCopy}
-              className="
-                p-1.5
-                rounded-lg
-                hover:bg-white
-                text-emerald-600
-              "
-            >
-              {copied ? (
-                <Check className="w-4 h-4" />
-              ) : (
-                <Copy className="w-4 h-4" />
-              )}
-            </button>
+      {!fullCardMode && (
+        <div className="max-w-7xl mx-auto w-full mt-6 bg-white/80 p-4 rounded-2xl border border-slate-200/80 shadow-sm backdrop-blur-md">
+
+          <div className="flex items-center justify-between mb-3">
+
+            <div className="flex items-center gap-2 text-xs font-bold text-slate-600">
+
+              <Palette className="w-4 h-4 text-emerald-600" />
+
+              <span>
+                انتخاب تم رنگی کارت:
+              </span>
+            </div>
+
+            {saving && (
+              <span className="text-[10px] font-mono text-emerald-600 animate-pulse">
+                در حال ذخیره‌سازی تغییرات...
+              </span>
+            )}
           </div>
 
-          <div className="
-            flex
-            items-center
-            gap-2
-            mt-3
-            text-[10px]
-            text-emerald-700
-            bg-emerald-50
-            border
-            border-emerald-100
-            px-3
-            py-2
-            rounded-xl
-          ">
-            <ShieldCheck className="
-              w-4
-              h-4
-              shrink-0
-            " />
+          <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-slate-300">
 
-            اطلاعات کارت با دیتابیس همگام است.
+            {themesConfig.map(
+              (themeItem) => (
+                <button
+                  key={themeItem.id}
+                  onClick={() =>
+                    handleThemeChange(
+                      themeItem.id
+                    )
+                  }
+                  className={`flex-shrink-0 flex items-center gap-2 px-3 py-2 rounded-xl border text-xs transition-all ${
+                    selectedThemeId ===
+                    themeItem.id
+                      ? "border-emerald-500 bg-emerald-50/80 text-emerald-950 font-bold shadow-sm ring-2 ring-emerald-500/20"
+                      : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900"
+                  }`}
+                >
+                  <span
+                    className={`w-3 h-3 rounded-full ${themeItem.spine}`}
+                  />
+
+                  <span>
+                    {themeItem.label}
+                  </span>
+                </button>
+              )
+            )}
           </div>
         </div>
-      </main>
+      )}
     </div>
   );
 }
@@ -2178,24 +2050,17 @@ function CartlyPageContent() {
    PAGE
 ========================================================= */
 
-export default function DynamicCartlyPage() {
+export default function Page() {
   return (
     <Suspense
       fallback={
-        <div className="
-          min-h-screen
-          flex
-          items-center
-          justify-center
-          bg-slate-50
-          text-slate-500
-          font-bold
-        ">
-          در حال دریافت کارت...
+        <div className="min-h-screen bg-slate-50 text-slate-600 flex items-center justify-center font-mono text-sm">
+          Loading...
         </div>
       }
     >
-      <CartlyPageContent />
+      <TicketPageContent />
     </Suspense>
   );
 }
+
